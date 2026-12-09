@@ -1,0 +1,1473 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Takt Supply | Abastecimiento Técnico de Repuestos Industriales desde Alemania</title>
+  <meta name="description" content="Tu oficina de compras técnicas en Leipzig, Alemania para repuestos industriales críticos, de entrega larga o descatalogados hacia Colombia." />
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              950: '#07111F',
+              900: '#0B192C',
+              800: '#132743',
+              700: '#1E3A5F',
+            },
+            amberind: {
+              500: '#EA580C',
+              600: '#D97706',
+              700: '#C2410C',
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Subtle technical blueprint grid background for Hero */
+    .tech-grid-bg {
+      background-color: #F8FAFC;
+      background-image:
+        linear-gradient(to right, rgba(11, 25, 44, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(11, 25, 44, 0.045) 1px, transparent 1px);
+      background-size: 32px 32px;
+    }
+
+    /* Dark technical grid for accents */
+    .tech-grid-dark {
+      background-color: #0B192C;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F1F5F9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94A3B8;
+    }
+  </style>
+</head>
+<body class="bg-[#F8FAFC] text-[#0B192C] font-sans antialiased selection:bg-[#EA580C]/20 selection:text-[#0B192C]">
+
+  <!-- ==================== STICKY NAVBAR ==================== -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 md:h-20">
+        <!-- Brand Logo -->
+        <a href="#" class="flex items-center gap-3 group focus:outline-none">
+          <div class="w-9 h-9 rounded-md bg-navy-900 flex items-center justify-center shadow-sm group-hover:bg-navy-800 transition-colors">
+            <!-- Minimalist Geometric Industrial Mark -->
+            <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square">
+              <path d="M4 6h16" />
+              <path d="M12 6v13" />
+              <rect x="4" y="13" width="4" height="6" fill="#EA580C" stroke="none" />
+              <path d="M16 13h4v6h-4" stroke-opacity="0.7" />
+            </svg>
+          </div>
+          <div class="flex flex-col">
+            <span class="text-lg font-extrabold tracking-tight text-navy-900 leading-none">TAKT SUPPLY</span>
+            <span class="font-mono text-[10px] uppercase tracking-widest text-slate-500 mt-1">LEIPZIG · COLOMBIA</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-600">
+          <a href="#marcas" class="hover:text-navy-900 transition-colors" data-i18n="nav_brands">Marcas</a>
+          <a href="#proceso" class="hover:text-navy-900 transition-colors" data-i18n="nav_process">Cómo funciona</a>
+          <a href="#sectores" class="hover:text-navy-900 transition-colors" data-i18n="nav_industries">Sectores</a>
+          <a href="#rfq" class="hover:text-navy-900 transition-colors" data-i18n="nav_rfq">Cotizar RFQ</a>
+        </nav>
+
+        <!-- Right Controls: Language Switcher + CTA -->
+        <div class="hidden md:flex items-center gap-3">
+          <!-- ES / DE Toggle -->
+          <div class="inline-flex items-center rounded-md border border-slate-200 bg-slate-50 p-0.5 font-mono text-xs" role="group" aria-label="Language switcher">
+            <button type="button" id="lang-es" onclick="setLanguage('es')" class="px-2.5 py-1 rounded font-semibold transition-all bg-navy-900 text-white">ES</button>
+            <button type="button" id="lang-de" onclick="setLanguage('de')" class="px-2.5 py-1 rounded font-semibold transition-all text-slate-600 hover:text-navy-900">DE</button>
+          </div>
+
+          <a href="#rfq" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-md bg-[#EA580C] hover:bg-[#C2410C] text-white text-sm font-semibold shadow-sm transition-all">
+            <span data-i18n="nav_cta">Solicitar Cotización (48h)</span>
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </a>
+        </div>
+
+        <!-- Mobile Menu & Language Controls -->
+        <div class="flex md:hidden items-center gap-2">
+          <div class="inline-flex items-center rounded-md border border-slate-200 bg-slate-50 p-0.5 font-mono text-xs">
+            <button type="button" id="lang-es-mobile" onclick="setLanguage('es')" class="px-2 py-1 rounded font-semibold bg-navy-900 text-white">ES</button>
+            <button type="button" id="lang-de-mobile" onclick="setLanguage('de')" class="px-2 py-1 rounded font-semibold text-slate-600">DE</button>
+          </div>
+          <button type="button" id="mobile-menu-btn" onclick="toggleMobileMenu()" class="p-2 rounded-md border border-slate-200 text-navy-900 hover:bg-slate-100" aria-label="Abrir menú">
+            <svg id="menu-icon-open" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+            <svg id="menu-icon-close" class="w-5 h-5 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-slate-200 bg-white px-4 pt-3 pb-5 space-y-3 shadow-lg">
+      <a href="#marcas" onclick="toggleMobileMenu()" class="block py-2 text-sm font-medium text-slate-700 hover:text-navy-900 border-b border-slate-100" data-i18n="nav_brands">Marcas</a>
+      <a href="#proceso" onclick="toggleMobileMenu()" class="block py-2 text-sm font-medium text-slate-700 hover:text-navy-900 border-b border-slate-100" data-i18n="nav_process">Cómo funciona</a>
+      <a href="#sectores" onclick="toggleMobileMenu()" class="block py-2 text-sm font-medium text-slate-700 hover:text-navy-900 border-b border-slate-100" data-i18n="nav_industries">Sectores</a>
+      <a href="#rfq" onclick="toggleMobileMenu()" class="block py-2 text-sm font-medium text-slate-700 hover:text-navy-900" data-i18n="nav_rfq">Cotizar RFQ</a>
+      <a href="#rfq" onclick="toggleMobileMenu()" class="mt-2 w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-md bg-[#EA580C] text-white text-sm font-semibold">
+        <span data-i18n="nav_cta">Solicitar Cotización (48h)</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- ==================== HERO SECTION ==================== -->
+  <section class="tech-grid-bg border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 md:py-20 lg:py-24">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+
+        <!-- Left Column: Copy & CTAs -->
+        <div class="lg:col-span-7 space-y-6">
+          <!-- Monospace Operational Badge -->
+          <div class="inline-flex items-center gap-2.5 px-3 py-1.5 rounded-md bg-white border border-slate-200 shadow-sm">
+            <span class="relative flex h-2.5 w-2.5">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+            </span>
+            <span class="font-mono text-[11px] sm:text-xs font-semibold tracking-wider text-navy-900 uppercase" data-i18n="hero_badge">
+              BASE OPERATIVA EN LEIPZIG, ALEMANIA · EXPORTACIÓN A COLOMBIA
+            </span>
+          </div>
+
+          <!-- Headline -->
+          <h1 class="text-3xl sm:text-4xl lg:text-[2.85rem] font-extrabold text-navy-900 tracking-tight leading-[1.12]" data-i18n="hero_title">
+            Tu oficina de compras técnicas en Alemania para repuestos industriales críticos.
+          </h1>
+
+          <!-- Subheadline -->
+          <p class="text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl" data-i18n="hero_subtitle">
+            Localizamos componentes originales, de entrega larga o descatalogados directamente con mayoristas y brokers alemanes. Confirmación de disponibilidad real y precio en menos de 48 horas.
+          </p>
+
+          <!-- Action Buttons -->
+          <div class="flex flex-col sm:flex-row gap-3.5 pt-2">
+            <a href="#rfq" class="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-md bg-[#EA580C] hover:bg-[#C2410C] text-white font-semibold text-sm sm:text-base shadow-sm transition-all">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+              <span data-i18n="hero_cta_primary">Cotizar una referencia (48h)</span>
+            </a>
+            <button type="button" onclick="openQuickWhatsApp()" class="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-md bg-white hover:bg-slate-50 text-navy-900 border border-slate-300 font-semibold text-sm sm:text-base shadow-sm transition-all">
+              <svg class="w-4 h-4 text-emerald-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+              <span data-i18n="hero_cta_secondary">Enviar foto de placa por WhatsApp</span>
+            </button>
+          </div>
+
+          <!-- Compact 4-Item Trust Bar -->
+          <div class="pt-6 border-t border-slate-200/80 grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
+            <div class="bg-white/80 border border-slate-200 rounded-md px-3 py-2.5">
+              <div class="font-mono text-xs font-bold text-navy-900" data-i18n="trust_1_top">&lt; 48h</div>
+              <div class="text-[11px] text-slate-500 mt-0.5" data-i18n="trust_1_sub">Respuesta RFQ</div>
+            </div>
+            <div class="bg-white/80 border border-slate-200 rounded-md px-3 py-2.5">
+              <div class="font-mono text-xs font-bold text-navy-900" data-i18n="trust_2_top">100% DE / UE</div>
+              <div class="text-[11px] text-slate-500 mt-0.5" data-i18n="trust_2_sub">Origen verificado</div>
+            </div>
+            <div class="bg-white/80 border border-slate-200 rounded-md px-3 py-2.5">
+              <div class="font-mono text-xs font-bold text-navy-900">EXW · FCA · CIP</div>
+              <div class="text-[11px] text-slate-500 mt-0.5" data-i18n="trust_3_sub">El Dorado / Planta</div>
+            </div>
+            <div class="bg-white/80 border border-slate-200 rounded-md px-3 py-2.5">
+              <div class="font-mono text-xs font-bold text-navy-900" data-i18n="trust_4_top">OEM &amp; Legado</div>
+              <div class="text-[11px] text-slate-500 mt-0.5" data-i18n="trust_4_sub">Nuevo &amp; Refurbished</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Live RFQ Tracking Card (Engineering Spec Sheet UI) -->
+        <div class="lg:col-span-5">
+          <div class="bg-white rounded-lg border border-slate-200 shadow-lg overflow-hidden">
+            <!-- Spec Header -->
+            <div class="bg-navy-900 px-5 py-3.5 flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-[#EA580C]"></span>
+                <span class="font-mono text-xs font-semibold text-white tracking-wider uppercase" data-i18n="spec_header">MONITOR DE SOURCING · DE → CO</span>
+              </div>
+              <span class="font-mono text-[11px] text-slate-300 bg-navy-800 px-2 py-0.5 rounded border border-slate-700">0% MwSt</span>
+            </div>
+
+            <!-- Example 1 -->
+            <div class="p-5 border-b border-slate-200">
+              <div class="flex items-start justify-between gap-3">
+                <div>
+                  <span class="font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-400">SIEMENS · AUTOMATIZACIÓN</span>
+                  <div class="font-mono text-sm sm:text-base font-bold text-navy-900 mt-0.5">6ES7315-2EH14-0AB0</div>
+                  <p class="text-xs text-slate-600 mt-0.5" data-i18n="spec_item1_desc">CPU 315-2 PN/DP · Serie S7-300 (Legado)</p>
+                </div>
+                <span class="shrink-0 inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-emerald-50 border border-emerald-200 font-mono text-[11px] font-semibold text-emerald-700">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                  <span data-i18n="spec_status_avail">Disponible DE</span>
+                </span>
+              </div>
+
+              <div class="mt-3.5 grid grid-cols-3 gap-2 pt-3 border-t border-slate-100 font-mono text-[11px]">
+                <div>
+                  <span class="text-slate-400 block" data-i18n="spec_cond_label">CONDICIÓN</span>
+                  <span class="font-semibold text-navy-900" data-i18n="spec_item1_cond">Refurbished Cert.</span>
+                </div>
+                <div>
+                  <span class="text-slate-400 block" data-i18n="spec_lead_label">TRÁNSITO AÉREO</span>
+                  <span class="font-semibold text-[#EA580C]" data-i18n="spec_item1_lead">5–7 días hábiles</span>
+                </div>
+                <div>
+                  <span class="text-slate-400 block" data-i18n="spec_incoterm_label">INCOTERM</span>
+                  <span class="font-semibold text-navy-900">CIP BOG</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Example 2 -->
+            <div class="p-5 border-b border-slate-200 bg-slate-50/50">
+              <div class="flex items-start justify-between gap-3">
+                <div>
+                  <span class="font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-400">SICK · SENSORES</span>
+                  <div class="font-mono text-sm sm:text-base font-bold text-navy-900 mt-0.5">WT12-2P430</div>
+                  <p class="text-xs text-slate-600 mt-0.5" data-i18n="spec_item2_desc">Sensor Fotoeléctrico Industrial · Carcasa Metálica</p>
+                </div>
+                <span class="shrink-0 inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-emerald-50 border border-emerald-200 font-mono text-[11px] font-semibold text-emerald-700">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                  <span data-i18n="spec_status_stock">Stock Alemania</span>
+                </span>
+              </div>
+
+              <div class="mt-3.5 grid grid-cols-3 gap-2 pt-3 border-t border-slate-200/70 font-mono text-[11px]">
+                <div>
+                  <span class="text-slate-400 block" data-i18n="spec_cond_label">CONDICIÓN</span>
+                  <span class="font-semibold text-navy-900" data-i18n="spec_item2_cond">Nuevo OEM</span>
+                </div>
+                <div>
+                  <span class="text-slate-400 block" data-i18n="spec_lead_label">TRÁNSITO AÉREO</span>
+                  <span class="font-semibold text-[#EA580C]" data-i18n="spec_item2_lead">4–6 días hábiles</span>
+                </div>
+                <div>
+                  <span class="text-slate-400 block" data-i18n="spec_incoterm_label">INCOTERM</span>
+                  <span class="font-semibold text-navy-900">FCA LEJ/FRA</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Spec Footer -->
+            <div class="px-5 py-3 bg-white flex items-center justify-between text-xs text-slate-500">
+              <span data-i18n="spec_footer_note">Ejemplos reales de referencias rastreadas en red alemana.</span>
+              <a href="#rfq" class="font-mono font-semibold text-[#EA580C] hover:underline shrink-0 ml-2" data-i18n="spec_footer_cta">Cotizar →</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== VALUE PROPOSITION (3-COLUMN TECHNICAL GRID) ==================== -->
+  <section class="py-16 md:py-20 bg-white border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+        <!-- Card 01 -->
+        <div class="p-6 sm:p-7 rounded-lg border border-slate-200 bg-[#F8FAFC] hover:border-navy-900/30 transition-colors">
+          <div class="font-mono text-xs font-bold text-[#EA580C] tracking-wider mb-3" data-i18n="val1_num">01 / PIEZAS DIFÍCILES Y OBSOLETAS</div>
+          <h3 class="text-lg font-bold text-navy-900 mb-2.5" data-i18n="val1_title">Cuando el canal oficial da 8 a 16 semanas</h3>
+          <p class="text-sm text-slate-600 leading-relaxed" data-i18n="val1_desc">
+            Acceso directo a mayoristas técnicos alemanes (<em>Technischer Handel</em>) y especialistas en componentes legados o reacondicionados con garantía para evitar paradas prolongadas de planta.
+          </p>
+        </div>
+
+        <!-- Card 02 -->
+        <div class="p-6 sm:p-7 rounded-lg border border-slate-200 bg-[#F8FAFC] hover:border-navy-900/30 transition-colors">
+          <div class="font-mono text-xs font-bold text-[#EA580C] tracking-wider mb-3" data-i18n="val2_num">02 / EXPORTACIÓN LIMPIA Y DIRECTA</div>
+          <h3 class="text-lg font-bold text-navy-900 mb-2.5" data-i18n="val2_title">Facturación en EUR sin IVA alemán</h3>
+          <p class="text-sm text-slate-600 leading-relaxed" data-i18n="val2_desc">
+            Cotizaciones claras sin IVA alemán (0% MwSt en exportación) bajo Incoterms EXW Alemania, FCA Aeropuerto o CIP El Dorado, listas para nacionalizar con tu propia agencia de aduanas.
+          </p>
+        </div>
+
+        <!-- Card 03 -->
+        <div class="p-6 sm:p-7 rounded-lg border border-slate-200 bg-[#F8FAFC] hover:border-navy-900/30 transition-colors">
+          <div class="font-mono text-xs font-bold text-[#EA580C] tracking-wider mb-3" data-i18n="val3_num">03 / PRUEBA SIN COMPROMISO</div>
+          <h3 class="text-lg font-bold text-navy-900 mb-2.5" data-i18n="val3_title">Valida disponibilidad antes de decidir</h3>
+          <p class="text-sm text-slate-600 leading-relaxed" data-i18n="val3_desc">
+            Sin contratos de exclusividad ni volumen mínimo. Envíanos 1 o 2 referencias críticas hoy mismo y comprueba nuestra velocidad de respuesta y trazabilidad desde Alemania.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== INTERACTIVE BRANDS & COMPONENTS CATALOG ==================== -->
+  <section id="marcas" class="py-16 md:py-24 bg-[#F8FAFC] border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Section Header -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+        <div class="max-w-2xl">
+          <span class="font-mono text-xs font-semibold uppercase tracking-widest text-[#EA580C]" data-i18n="brands_kicker">CATÁLOGO DE SOURCING</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-navy-900 tracking-tight mt-2" data-i18n="brands_title">Marcas y componentes que rastreamos</h2>
+          <p class="text-sm sm:text-base text-slate-600 mt-2" data-i18n="brands_subtitle">
+            Cubrimos tanto componentes transversales de automatización y movimiento como repuestos específicos de maquinaria alemana instalada en Colombia.
+          </p>
+        </div>
+      </div>
+
+      <!-- Category Filter Tabs -->
+      <div id="brand-tabs" class="flex flex-wrap gap-2 mb-8">
+        <!-- Populated & managed by JS -->
+      </div>
+
+      <!-- Brands Grid -->
+      <div id="brands-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <!-- Populated by JS -->
+      </div>
+
+      <!-- Legal Disclaimer -->
+      <div class="mt-8 p-4 rounded-md bg-slate-100/80 border border-slate-200 text-xs text-slate-500 flex items-start gap-2.5">
+        <svg class="w-4 h-4 text-slate-400 shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+        <p data-i18n="brands_disclaimer">
+          Takt Supply opera como comercializador técnico independiente de abastecimiento (sourcing) en Alemania. Las marcas mencionadas pertenecen a sus respectivos propietarios.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TARGET INDUSTRIES IN COLOMBIA ==================== -->
+  <section id="sectores" class="py-16 md:py-24 bg-white border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-2xl mb-12">
+        <span class="font-mono text-xs font-semibold uppercase tracking-widest text-[#EA580C]" data-i18n="ind_kicker">APLICACIÓN INDUSTRIAL</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-navy-900 tracking-tight mt-2" data-i18n="ind_title">Sectores industriales que atendemos</h2>
+        <p class="text-sm sm:text-base text-slate-600 mt-2" data-i18n="ind_subtitle">
+          Enfocados en plantas de manufactura continua en Bogotá, Sabana, Medellín, Cali y Barranquilla donde cada hora de máquina detenida cuesta millones.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <!-- Industry 1 -->
+        <div class="p-6 rounded-lg border border-slate-200 bg-[#F8FAFC] flex flex-col justify-between">
+          <div>
+            <div class="w-10 h-10 rounded-md bg-navy-900 text-white flex items-center justify-center mb-4">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+            </div>
+            <h3 class="text-base font-bold text-navy-900" data-i18n="ind1_title">Alimentos, Bebidas y Cárnicos</h3>
+            <p class="text-sm text-slate-600 mt-2 leading-relaxed" data-i18n="ind1_desc">
+              Líneas de empaque al vacío, termoformado, llenado, etiquetado y proceso continuo con alta exigencia sanitaria y cero tolerancia a paradas.
+            </p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-slate-200/80 font-mono text-[11px] text-slate-500">Krones · Multivac · GEA · Handtmann · Bizerba</div>
+        </div>
+
+        <!-- Industry 2 -->
+        <div class="p-6 rounded-lg border border-slate-200 bg-[#F8FAFC] flex flex-col justify-between">
+          <div>
+            <div class="w-10 h-10 rounded-md bg-navy-900 text-white flex items-center justify-center mb-4">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+            </div>
+            <h3 class="text-base font-bold text-navy-900" data-i18n="ind2_title">Plásticos y Empaques Flexibles</h3>
+            <p class="text-sm text-slate-600 mt-2 leading-relaxed" data-i18n="ind2_desc">
+              Inyectoras, extrusoras, flexografía, control térmico, válvulas proporcionales y servodrives para plantas de envases y películas.
+            </p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-slate-200/80 font-mono text-[11px] text-slate-500">Arburg · KraussMaffei · Bosch Rexroth · W&amp;H</div>
+        </div>
+
+        <!-- Industry 3 -->
+        <div class="p-6 rounded-lg border border-slate-200 bg-[#F8FAFC] flex flex-col justify-between">
+          <div>
+            <div class="w-10 h-10 rounded-md bg-navy-900 text-white flex items-center justify-center mb-4">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+            </div>
+            <h3 class="text-base font-bold text-navy-900" data-i18n="ind3_title">Artes Gráficas y Cartón</h3>
+            <p class="text-sm text-slate-600 mt-2 leading-relaxed" data-i18n="ind3_desc">
+              Prensas offset alemanas, guillotinas, tarjetas electrónicas, sensores de registro y componentes mecánicos de generaciones vigentes y legadas.
+            </p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-slate-200/80 font-mono text-[11px] text-slate-500">Heidelberg · Polar · Koenig &amp; Bauer · Sick</div>
+        </div>
+
+        <!-- Industry 4 -->
+        <div class="p-6 rounded-lg border border-slate-200 bg-[#F8FAFC] flex flex-col justify-between">
+          <div>
+            <div class="w-10 h-10 rounded-md bg-navy-900 text-white flex items-center justify-center mb-4">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v7.31"/><path d="M14 9.3V1.99"/><path d="M8.5 2h7"/><path d="M14 9.3a6.5 6.5 0 1 1-4 0"/></svg>
+            </div>
+            <h3 class="text-base font-bold text-navy-900" data-i18n="ind4_title">Farmacéutica y Cosmética</h3>
+            <p class="text-sm text-slate-600 mt-2 leading-relaxed" data-i18n="ind4_desc">
+              Repuestos originales OEM con trazabilidad para líneas certificadas BPM / INVIMA donde no se permiten adaptaciones genéricas.
+            </p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-slate-200/80 font-mono text-[11px] text-slate-500">Syntegon · Fette · Uhlmann · Sartorius · Festo</div>
+        </div>
+
+        <!-- Industry 5 -->
+        <div class="p-6 rounded-lg border border-slate-200 bg-[#F8FAFC] flex flex-col justify-between lg:col-span-2">
+          <div class="flex flex-col sm:flex-row sm:items-start gap-4">
+            <div class="w-10 h-10 shrink-0 rounded-md bg-navy-900 text-white flex items-center justify-center">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            </div>
+            <div>
+              <h3 class="text-base font-bold text-navy-900" data-i18n="ind5_title">Madera Industrial y Metalmecánica CNC</h3>
+              <p class="text-sm text-slate-600 mt-2 leading-relaxed" data-i18n="ind5_desc">
+                Centros de mecanizado, husillos, servodrives, módulos CNC, sistemas de corte láser y seguridad industrial para talleres de precisión y mobiliario.
+              </p>
+            </div>
+          </div>
+          <div class="mt-4 pt-3 border-t border-slate-200/80 font-mono text-[11px] text-slate-500">Homag · Trumpf · Siemens Sinumerik · Beckhoff · Pilz · SEW-Eurodrive</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 3-STEP PROCESS ==================== -->
+  <section id="proceso" class="tech-grid-dark py-16 md:py-24 text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-2xl mb-12">
+        <span class="font-mono text-xs font-semibold uppercase tracking-widest text-[#EA580C]" data-i18n="proc_kicker">FLUJO OPERATIVO</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight mt-2" data-i18n="proc_title">Cómo funciona el abastecimiento</h2>
+        <p class="text-sm sm:text-base text-slate-300 mt-2" data-i18n="proc_subtitle">
+          Un proceso directo, sin burocracia innecesaria y con visibilidad completa desde la solicitud hasta el arribo aéreo.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 relative">
+        <!-- Step 01 -->
+        <div class="p-6 sm:p-7 rounded-lg bg-navy-800/80 border border-slate-700/80 relative">
+          <div class="flex items-center justify-between mb-4">
+            <span class="font-mono text-2xl font-bold text-[#EA580C]">01</span>
+            <span class="font-mono text-[11px] uppercase tracking-wider text-slate-400 border border-slate-600 px-2 py-0.5 rounded" data-i18n="proc1_tag">ENTRADA RFQ</span>
+          </div>
+          <h3 class="text-lg font-bold text-white mb-2" data-i18n="proc1_title">Envías la referencia o foto de placa</h3>
+          <p class="text-sm text-slate-300 leading-relaxed" data-i18n="proc1_desc">
+            Compártenos el número de parte exacto (o una foto legible de la placa técnica), la cantidad requerida y si se trata de una urgencia por parada de planta.
+          </p>
+        </div>
+
+        <!-- Step 02 -->
+        <div class="p-6 sm:p-7 rounded-lg bg-navy-800/80 border border-slate-700/80 relative">
+          <div class="flex items-center justify-between mb-4">
+            <span class="font-mono text-2xl font-bold text-[#EA580C]">02</span>
+            <span class="font-mono text-[11px] uppercase tracking-wider text-slate-400 border border-slate-600 px-2 py-0.5 rounded">&le; 48H</span>
+          </div>
+          <h3 class="text-lg font-bold text-white mb-2" data-i18n="proc2_title">Rastreo en red alemana y cotización</h3>
+          <p class="text-sm text-slate-300 leading-relaxed" data-i18n="proc2_desc">
+            Verificamos stock real en Alemania (nuevo OEM o reacondicionado certificado) y te enviamos cotización formal en EUR con tiempo de entrega real en menos de 48 horas.
+          </p>
+        </div>
+
+        <!-- Step 03 -->
+        <div class="p-6 sm:p-7 rounded-lg bg-navy-800/80 border border-slate-700/80 relative">
+          <div class="flex items-center justify-between mb-4">
+            <span class="font-mono text-2xl font-bold text-[#EA580C]">03</span>
+            <span class="font-mono text-[11px] uppercase tracking-wider text-slate-400 border border-slate-600 px-2 py-0.5 rounded">DE → CO</span>
+          </div>
+          <h3 class="text-lg font-bold text-white mb-2" data-i18n="proc3_title">Despacho aéreo con trazabilidad</h3>
+          <p class="text-sm text-slate-300 leading-relaxed" data-i18n="proc3_desc">
+            Despachamos vía aérea desde Alemania con factura comercial sin IVA alemán y guía aérea directa hacia tu agencia de aduanas en El Dorado o tu planta.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== INTERACTIVE RFQ FORM SECTION ==================== -->
+  <section id="rfq" class="py-16 md:py-24 bg-[#F8FAFC]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+
+        <!-- Left Column: Direct Contact Card -->
+        <div class="lg:col-span-4 space-y-6">
+          <div>
+            <span class="font-mono text-xs font-semibold uppercase tracking-widest text-[#EA580C]" data-i18n="rfq_kicker">SOLICITUD DE COTIZACIÓN</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-navy-900 tracking-tight mt-2" data-i18n="rfq_title">Solicita tu primera cotización en 48h</h2>
+            <p class="text-sm text-slate-600 mt-2 leading-relaxed" data-i18n="rfq_subtitle">
+              Sin compromiso. Ponnos a prueba con 1 o 2 referencias que hoy te estén cotizando a meses o que te hayan reportado como obsoletas.
+            </p>
+          </div>
+
+          <div class="bg-white rounded-lg border border-slate-200 p-6 shadow-sm space-y-5">
+            <div class="flex items-center gap-3.5 pb-4 border-b border-slate-100">
+              <div class="w-12 h-12 rounded-md bg-navy-900 text-white font-mono font-bold text-base flex items-center justify-center shrink-0">SA</div>
+              <div>
+                <div class="font-bold text-navy-900">Sebastián Agudelo</div>
+                <div class="text-xs font-medium text-slate-500" data-i18n="contact_role">Sourcing Técnico Industrial</div>
+              </div>
+            </div>
+
+            <div class="space-y-3.5 text-sm">
+              <div class="flex items-start gap-3">
+                <svg class="w-4 h-4 text-[#EA580C] shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                <div>
+                  <div class="text-xs text-slate-400 font-mono uppercase">Email RFQ</div>
+                  <a href="mailto:rfq@taktsupply.de" class="font-mono font-semibold text-navy-900 hover:text-[#EA580C] transition-colors">rfq@taktsupply.de</a>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-3">
+                <svg class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+                <div>
+                  <div class="text-xs text-slate-400 font-mono uppercase">WhatsApp Directo</div>
+                  <a href="https://wa.me/491741754020" target="_blank" rel="noopener noreferrer" class="font-mono font-semibold text-navy-900 hover:text-emerald-600 transition-colors">+49 174 1754020</a>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-3">
+                <svg class="w-4 h-4 text-[#EA580C] shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                <div>
+                  <div class="text-xs text-slate-400 font-mono uppercase" data-i18n="contact_hours_label">Horario de Atención</div>
+                  <div class="text-xs text-slate-600 mt-0.5" data-i18n="contact_hours_val">Lun–Vie · Cobertura cruzada CET (Alemania) y COT (Colombia).</div>
+                </div>
+              </div>
+            </div>
+
+            <button type="button" onclick="openQuickWhatsApp()" class="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-md bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold transition-colors shadow-sm">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+              <span data-i18n="contact_whatsapp_btn">Hablar por WhatsApp</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Right Column: Interactive RFQ Builder Form -->
+        <div class="lg:col-span-8">
+          <form id="rfq-form" onsubmit="handleRfqSubmit(event)" class="bg-white rounded-lg border border-slate-200 shadow-sm overflow-hidden">
+            <div class="bg-navy-900 px-6 py-4 flex items-center justify-between">
+              <span class="font-mono text-xs font-semibold text-white tracking-wider uppercase" data-i18n="form_header">FORMULARIO TÉCNICO DE COTIZACIÓN (RFQ)</span>
+              <span class="font-mono text-[11px] text-slate-300">EUR · 0% MwSt</span>
+            </div>
+
+            <div class="p-6 sm:p-8 space-y-6">
+              <!-- Contact Info Grid -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="rfq-name" class="block text-xs font-semibold text-navy-900 uppercase tracking-wide mb-1.5" data-i18n="form_name">Nombre completo *</label>
+                  <input type="text" id="rfq-name" required placeholder="Ej. Carlos Mendoza" class="w-full px-3.5 py-2.5 rounded-md border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#EA580C]/30 focus:border-[#EA580C]" />
+                </div>
+                <div>
+                  <label for="rfq-role" class="block text-xs font-semibold text-navy-900 uppercase tracking-wide mb-1.5" data-i18n="form_role">Cargo *</label>
+                  <select id="rfq-role" required class="w-full px-3.5 py-2.5 rounded-md border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-[#EA580C]/30 focus:border-[#EA580C]">
+                    <option value="Mantenimiento / Confiabilidad" data-i18n="role_opt1">Mantenimiento / Confiabilidad</option>
+                    <option value="Compras Técnicas / Importaciones" data-i18n="role_opt2">Compras Técnicas / Importaciones</option>
+                    <option value="Gerencia de Planta / Operaciones" data-i18n="role_opt3">Gerencia de Planta / Operaciones</option>
+                    <option value="Otro" data-i18n="role_opt4">Otro</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="rfq-company" class="block text-xs font-semibold text-navy-900 uppercase tracking-wide mb-1.5" data-i18n="form_company">Empresa *</label>
+                  <input type="text" id="rfq-company" required placeholder="Ej. Empaques Industriales S.A.S." class="w-full px-3.5 py-2.5 rounded-md border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#EA580C]/30 focus:border-[#EA580C]" />
+                </div>
+                <div>
+                  <label for="rfq-city" class="block text-xs font-semibold text-navy-900 uppercase tracking-wide mb-1.5" data-i18n="form_city">Ciudad en Colombia *</label>
+                  <input type="text" id="rfq-city" required placeholder="Ej. Bogotá / Mosquera / Medellín" class="w-full px-3.5 py-2.5 rounded-md border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#EA580C]/30 focus:border-[#EA580C]" />
+                </div>
+                <div>
+                  <label for="rfq-email" class="block text-xs font-semibold text-navy-900 uppercase tracking-wide mb-1.5" data-i18n="form_email">Correo corporativo *</label>
+                  <input type="email" id="rfq-email" required placeholder="nombre@empresa.com" class="w-full px-3.5 py-2.5 rounded-md border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#EA580C]/30 focus:border-[#EA580C]" />
+                </div>
+                <div>
+                  <label for="rfq-phone" class="block text-xs font-semibold text-navy-900 uppercase tracking-wide mb-1.5" data-i18n="form_phone">Teléfono / WhatsApp *</label>
+                  <input type="tel" id="rfq-phone" required placeholder="+57 300 000 0000" class="w-full px-3.5 py-2.5 rounded-md border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#EA580C]/30 focus:border-[#EA580C]" />
+                </div>
+              </div>
+
+              <!-- Dynamic Part List -->
+              <div class="pt-4 border-t border-slate-200">
+                <div class="flex items-center justify-between mb-3">
+                  <label class="text-xs font-bold text-navy-900 uppercase tracking-wider font-mono" data-i18n="form_parts_title">Referencias solicitadas *</label>
+                  <button type="button" onclick="addPartRow()" class="inline-flex items-center gap-1.5 text-xs font-semibold text-[#EA580C] hover:text-[#C2410C] transition-colors">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                    <span data-i18n="form_add_part">Agregar otra referencia</span>
+                  </button>
+                </div>
+
+                <div id="parts-container" class="space-y-3">
+                  <!-- Dynamic rows injected by JS -->
+                </div>
+              </div>
+
+              <!-- File Dropzone & Incoterm -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4 border-t border-slate-200">
+                <!-- File Upload UI -->
+                <div>
+                  <label class="block text-xs font-semibold text-navy-900 uppercase tracking-wide mb-1.5" data-i18n="form_file_label">Foto de placa técnica (Opcional)</label>
+                  <label for="rfq-file" class="flex flex-col items-center justify-center w-full h-24 px-4 border-2 border-dashed border-slate-300 rounded-md cursor-pointer bg-slate-50 hover:bg-slate-100/80 hover:border-[#EA580C]/60 transition-colors text-center">
+                    <svg class="w-5 h-5 text-slate-400 mb-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                    <span id="file-label-text" class="text-xs text-slate-600 font-medium" data-i18n="form_file_hint">Haz clic para adjuntar JPG, PNG o PDF</span>
+                    <input id="rfq-file" type="file" accept="image/*,.pdf" class="hidden" onchange="handleFileSelect(event)" />
+                  </label>
+                </div>
+
+                <!-- Incoterm Selector -->
+                <div>
+                  <label for="rfq-incoterm" class="block text-xs font-semibold text-navy-900 uppercase tracking-wide mb-1.5" data-i18n="form_incoterm_label">Incoterm preferido</label>
+                  <select id="rfq-incoterm" class="w-full px-3.5 py-2.5 rounded-md border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-[#EA580C]/30 focus:border-[#EA580C]">
+                    <option value="EXW Alemania">EXW Alemania (Recogida en Alemania)</option>
+                    <option value="FCA Aeropuerto Alemania">FCA Aeropuerto DE (Frankfurt / Leipzig)</option>
+                    <option value="CIP Aeropuerto El Dorado (BOG)" selected>CIP Aeropuerto El Dorado (Bogotá)</option>
+                    <option value="Asesoría requerida" data-i18n="incoterm_help">Necesito asesoría con el envío</option>
+                  </select>
+                  <p class="text-[11px] text-slate-500 mt-1.5" data-i18n="form_incoterm_note">
+                    Tu agencia de aduanas en Colombia nacionaliza con nuestra factura comercial (0% IVA alemán).
+                  </p>
+                </div>
+              </div>
+
+              <!-- Submit Button -->
+              <div class="pt-2">
+                <button type="submit" class="w-full inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-md bg-[#EA580C] hover:bg-[#C2410C] text-white font-semibold text-sm sm:text-base shadow-sm transition-all">
+                  <span data-i18n="form_submit">Generar Solicitud de Cotización (48h)</span>
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                </button>
+              </div>
+            </div>
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="bg-navy-950 text-slate-400 border-t border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 pb-8 border-b border-slate-800">
+        <div>
+          <div class="flex items-center gap-2.5">
+            <span class="w-2.5 h-2.5 rounded-sm bg-[#EA580C]"></span>
+            <span class="text-base font-extrabold tracking-tight text-white">TAKT SUPPLY</span>
+          </div>
+          <p class="font-mono text-xs text-slate-400 mt-2">
+            Leipzig, Germany · Bogotá, Colombia ·
+            <a href="https://wa.me/491741754020" target="_blank" rel="noopener noreferrer" class="text-slate-300 hover:text-white transition-colors">+49 174 1754020</a>
+          </p>
+        </div>
+
+        <div class="flex flex-wrap gap-6 text-xs font-medium">
+          <a href="#marcas" class="hover:text-white transition-colors" data-i18n="nav_brands">Marcas</a>
+          <a href="#proceso" class="hover:text-white transition-colors" data-i18n="nav_process">Cómo funciona</a>
+          <a href="#sectores" class="hover:text-white transition-colors" data-i18n="nav_industries">Sectores</a>
+          <a href="#rfq" class="hover:text-white transition-colors" data-i18n="nav_rfq">Cotizar RFQ</a>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-slate-500">
+        <p>&copy; <span id="footer-year">2026</span> Takt Supply. <span data-i18n="footer_rights">Abastecimiento técnico independiente MRO.</span></p>
+        <div class="flex items-center gap-5">
+          <button type="button" onclick="openLegalModal('impressum')" class="hover:text-slate-300 transition-colors" data-i18n="footer_legal">Aviso Legal / Impressum</button>
+          <button type="button" onclick="openLegalModal('privacy')" class="hover:text-slate-300 transition-colors" data-i18n="footer_privacy">Privacidad</button>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== RFQ CONFIRMATION MODAL ==================== -->
+  <div id="rfq-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-navy-950/75 backdrop-blur-sm">
+    <div class="bg-white rounded-lg border border-slate-200 shadow-2xl max-w-xl w-full overflow-hidden max-h-[90vh] flex flex-col">
+      <!-- Modal Header -->
+      <div class="bg-navy-900 px-6 py-4 flex items-center justify-between shrink-0">
+        <div class="flex items-center gap-2.5">
+          <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+          <span class="font-mono text-xs font-bold text-white uppercase tracking-wider" data-i18n="modal_title">RESUMEN RFQ GENERADO</span>
+        </div>
+        <button type="button" onclick="closeRfqModal()" class="text-slate-400 hover:text-white transition-colors" aria-label="Cerrar">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <!-- Modal Body -->
+      <div class="p-6 overflow-y-auto space-y-4">
+        <p class="text-sm text-slate-600" data-i18n="modal_intro">
+          Tu solicitud técnica está lista. Elige el canal más rápido para enviárnosla y recibir confirmación de disponibilidad desde Alemania en menos de 48 horas:
+        </p>
+
+        <!-- Formatted Ticket Summary -->
+        <pre id="rfq-summary-text" class="bg-slate-50 border border-slate-200 rounded-md p-4 font-mono text-xs text-navy-900 whitespace-pre-wrap leading-relaxed overflow-x-auto"></pre>
+
+        <!-- Action Buttons -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-2">
+          <button type="button" id="copy-rfq-btn" onclick="copyRfqSummary()" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-md border border-slate-300 bg-white hover:bg-slate-50 text-navy-900 text-xs font-semibold transition-colors">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            <span id="copy-rfq-label" data-i18n="modal_copy">Copiar resumen</span>
+          </button>
+
+          <a id="modal-whatsapp-link" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-md bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition-colors">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+            <span data-i18n="modal_whatsapp">Enviar por WhatsApp</span>
+          </a>
+
+          <a id="modal-mailto-link" href="#" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-md bg-[#EA580C] hover:bg-[#C2410C] text-white text-xs font-semibold transition-colors">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            <span data-i18n="modal_email">Enviar por correo</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== LEGAL / IMPRESSUM MODAL ==================== -->
+  <div id="legal-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-navy-950/75 backdrop-blur-sm">
+    <div class="bg-white rounded-lg border border-slate-200 shadow-2xl max-w-lg w-full overflow-hidden">
+      <div class="bg-navy-900 px-6 py-4 flex items-center justify-between">
+        <span id="legal-modal-title" class="font-mono text-xs font-bold text-white uppercase tracking-wider">Aviso Legal / Impressum</span>
+        <button type="button" onclick="closeLegalModal()" class="text-slate-400 hover:text-white" aria-label="Cerrar">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div id="legal-modal-body" class="p-6 text-sm text-slate-600 space-y-3 leading-relaxed"></div>
+    </div>
+  </div>
+
+  <!-- ==================== FLOATING WHATSAPP BUTTON ==================== -->
+  <button
+    type="button"
+    onclick="openQuickWhatsApp()"
+    aria-label="WhatsApp Takt Supply"
+    title="WhatsApp +49 174 1754020"
+    class="fixed bottom-5 right-5 z-40 inline-flex items-center gap-2 px-4 py-3 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white shadow-lg hover:shadow-xl transition-all"
+  >
+    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+    <span class="hidden sm:inline font-mono text-xs font-semibold">WhatsApp RFQ</span>
+  </button>
+
+  <!-- ==================== APPLICATION SCRIPT ==================== -->
+  <script>
+    // ---------- STATE ----------
+    let currentLang = 'es';
+    let activeCategory = 'all';
+    let selectedFileName = '';
+    let partRowCount = 0;
+
+    // Takt Supply official WhatsApp & Email
+    const WHATSAPP_NUMBER = '+491741754020';
+    const CONTACT_EMAIL = 'rfq@taktsupply.de';
+
+    // ---------- I18N DICTIONARY (ES / DE) ----------
+    const I18N = {
+      es: {
+        nav_brands: 'Marcas',
+        nav_process: 'Cómo funciona',
+        nav_industries: 'Sectores',
+        nav_rfq: 'Cotizar RFQ',
+        nav_cta: 'Solicitar Cotización (48h)',
+        hero_badge: 'BASE OPERATIVA EN LEIPZIG, ALEMANIA · EXPORTACIÓN A COLOMBIA',
+        hero_title: 'Tu oficina de compras técnicas en Alemania para repuestos industriales críticos.',
+        hero_subtitle: 'Localizamos componentes originales, de entrega larga o descatalogados directamente con mayoristas y brokers alemanes. Confirmación de disponibilidad real y precio en menos de 48 horas.',
+        hero_cta_primary: 'Cotizar una referencia (48h)',
+        hero_cta_secondary: 'Enviar foto de placa por WhatsApp',
+        trust_1_top: '< 48h',
+        trust_1_sub: 'Respuesta RFQ',
+        trust_2_top: '100% DE / UE',
+        trust_2_sub: 'Origen verificado',
+        trust_3_sub: 'El Dorado / Planta',
+        trust_4_top: 'OEM & Legado',
+        trust_4_sub: 'Nuevo & Refurbished',
+        spec_header: 'MONITOR DE SOURCING · DE → CO',
+        spec_item1_desc: 'CPU 315-2 PN/DP · Serie S7-300 (Legado)',
+        spec_status_avail: 'Disponible DE',
+        spec_cond_label: 'CONDICIÓN',
+        spec_item1_cond: 'Refurbished Cert.',
+        spec_lead_label: 'TRÁNSITO AÉREO',
+        spec_item1_lead: '5–7 días hábiles',
+        spec_incoterm_label: 'INCOTERM',
+        spec_item2_desc: 'Sensor Fotoeléctrico Industrial · Carcasa Metálica',
+        spec_status_stock: 'Stock Alemania',
+        spec_item2_cond: 'Nuevo OEM',
+        spec_item2_lead: '4–6 días hábiles',
+        spec_footer_note: 'Ejemplos reales de referencias rastreadas en red alemana.',
+        spec_footer_cta: 'Cotizar →',
+        val1_num: '01 / PIEZAS DIFÍCILES Y OBSOLETAS',
+        val1_title: 'Cuando el canal oficial da 8 a 16 semanas',
+        val1_desc: 'Acceso directo a mayoristas técnicos alemanes (Technischer Handel) y especialistas en componentes legados o reacondicionados con garantía para evitar paradas prolongadas de planta.',
+        val2_num: '02 / EXPORTACIÓN LIMPIA Y DIRECTA',
+        val2_title: 'Facturación en EUR sin IVA alemán',
+        val2_desc: 'Cotizaciones claras sin IVA alemán (0% MwSt en exportación) bajo Incoterms EXW Alemania, FCA Aeropuerto o CIP El Dorado, listas para nacionalizar con tu propia agencia de aduanas.',
+        val3_num: '03 / PRUEBA SIN COMPROMISO',
+        val3_title: 'Valida disponibilidad antes de decidir',
+        val3_desc: 'Sin contratos de exclusividad ni volumen mínimo. Envíanos 1 o 2 referencias críticas hoy mismo y comprueba nuestra velocidad de respuesta y trazabilidad desde Alemania.',
+        brands_kicker: 'CATÁLOGO DE SOURCING',
+        brands_title: 'Marcas y componentes que rastreamos',
+        brands_subtitle: 'Cubrimos tanto componentes transversales de automatización y movimiento como repuestos específicos de maquinaria alemana instalada en Colombia.',
+        brands_disclaimer: 'Takt Supply opera como comercializador técnico independiente de abastecimiento (sourcing) en Alemania. Las marcas mencionadas pertenecen a sus respectivos propietarios.',
+        ind_kicker: 'APLICACIÓN INDUSTRIAL',
+        ind_title: 'Sectores industriales que atendemos',
+        ind_subtitle: 'Enfocados en plantas de manufactura continua en Bogotá, Sabana, Medellín, Cali y Barranquilla donde cada hora de máquina detenida cuesta millones.',
+        ind1_title: 'Alimentos, Bebidas y Cárnicos',
+        ind1_desc: 'Líneas de empaque al vacío, termoformado, llenado, etiquetado y proceso continuo con alta exigencia sanitaria y cero tolerancia a paradas.',
+        ind2_title: 'Plásticos y Empaques Flexibles',
+        ind2_desc: 'Inyectoras, extrusoras, flexografía, control térmico, válvulas proporcionales y servodrives para plantas de envases y películas.',
+        ind3_title: 'Artes Gráficas y Cartón',
+        ind3_desc: 'Prensas offset alemanas, guillotinas, tarjetas electrónicas, sensores de registro y componentes mecánicos de generaciones vigentes y legadas.',
+        ind4_title: 'Farmacéutica y Cosmética',
+        ind4_desc: 'Repuestos originales OEM con trazabilidad para líneas certificadas BPM / INVIMA donde no se permiten adaptaciones genéricas.',
+        ind5_title: 'Madera Industrial y Metalmecánica CNC',
+        ind5_desc: 'Centros de mecanizado, husillos, servodrives, módulos CNC, sistemas de corte láser y seguridad industrial para talleres de precisión y mobiliario.',
+        proc_kicker: 'FLUJO OPERATIVO',
+        proc_title: 'Cómo funciona el abastecimiento',
+        proc_subtitle: 'Un proceso directo, sin burocracia innecesaria y con visibilidad completa desde la solicitud hasta el arribo aéreo.',
+        proc1_tag: 'ENTRADA RFQ',
+        proc1_title: 'Envías la referencia o foto de placa',
+        proc1_desc: 'Compártenos el número de parte exacto (o una foto legible de la placa técnica), la cantidad requerida y si se trata de una urgencia por parada de planta.',
+        proc2_title: 'Rastreo en red alemana y cotización',
+        proc2_desc: 'Verificamos stock real en Alemania (nuevo OEM o reacondicionado certificado) y te enviamos cotización formal en EUR con tiempo de entrega real en menos de 48 horas.',
+        proc3_title: 'Despacho aéreo con trazabilidad',
+        proc3_desc: 'Despachamos vía aérea desde Alemania con factura comercial sin IVA alemán y guía aérea directa hacia tu agencia de aduanas en El Dorado o tu planta.',
+        rfq_kicker: 'SOLICITUD DE COTIZACIÓN',
+        rfq_title: 'Solicita tu primera cotización en 48h',
+        rfq_subtitle: 'Sin compromiso. Ponnos a prueba con 1 o 2 referencias que hoy te estén cotizando a meses o que te hayan reportado como obsoletas.',
+        contact_role: 'Sourcing Técnico Industrial',
+        contact_hours_label: 'Horario de Atención',
+        contact_hours_val: 'Lun–Vie · Cobertura cruzada CET (Alemania) y COT (Colombia).',
+        contact_whatsapp_btn: 'Hablar por WhatsApp',
+        form_header: 'FORMULARIO TÉCNICO DE COTIZACIÓN (RFQ)',
+        form_name: 'Nombre completo *',
+        form_role: 'Cargo *',
+        role_opt1: 'Mantenimiento / Confiabilidad',
+        role_opt2: 'Compras Técnicas / Importaciones',
+        role_opt3: 'Gerencia de Planta / Operaciones',
+        role_opt4: 'Otro',
+        form_company: 'Empresa *',
+        form_city: 'Ciudad en Colombia *',
+        form_email: 'Correo corporativo *',
+        form_phone: 'Teléfono / WhatsApp *',
+        form_parts_title: 'Referencias solicitadas *',
+        form_add_part: 'Agregar otra referencia',
+        form_file_label: 'Foto de placa técnica (Opcional)',
+        form_file_hint: 'Haz clic para adjuntar JPG, PNG o PDF',
+        form_incoterm_label: 'Incoterm preferido',
+        incoterm_help: 'Necesito asesoría con el envío',
+        form_incoterm_note: 'Tu agencia de aduanas en Colombia nacionaliza con nuestra factura comercial (0% IVA alemán).',
+        form_submit: 'Generar Solicitud de Cotización (48h)',
+        footer_rights: 'Abastecimiento técnico independiente MRO.',
+        footer_legal: 'Aviso Legal / Impressum',
+        footer_privacy: 'Privacidad',
+        modal_title: 'RESUMEN RFQ GENERADO',
+        modal_intro: 'Tu solicitud técnica está lista. Elige el canal más rápido para enviárnosla y recibir confirmación de disponibilidad desde Alemania en menos de 48 horas:',
+        modal_copy: 'Copiar resumen',
+        modal_whatsapp: 'Enviar por WhatsApp',
+        modal_email: 'Enviar por correo',
+        part_brand_ph: 'Marca (ej. Siemens)',
+        part_ref_ph: 'Referencia / N° de parte *',
+        part_qty_ph: 'Cant.',
+        urg_normal: 'Reposición normal',
+        urg_urgent: 'Urgente / Parada planta',
+        urg_legacy: 'Obsoleto / Acepta Refurb.',
+        brand_quote_cta: 'Cotizar marca →'
+      },
+      de: {
+        nav_brands: 'Marken',
+        nav_process: 'Ablauf',
+        nav_industries: 'Branchen',
+        nav_rfq: 'RFQ Anfrage',
+        nav_cta: 'Angebot anfordern (48h)',
+        hero_badge: 'OPERATIVE BASIS IN LEIPZIG, DEUTSCHLAND · EXPORT NACH KOLUMBIEN',
+        hero_title: 'Ihr technisches Einkaufsbüro in Deutschland für kritische Industrieersatzteile.',
+        hero_subtitle: 'Wir beschaffen Originalteile, Komponenten mit langen Lieferzeiten oder abgekündigte Baugruppen direkt über deutsche Fachgroßhändler. Bestätigung von Verfügbarkeit und Preis in unter 48 Stunden.',
+        hero_cta_primary: 'Teilenummer anfragen (48h)',
+        hero_cta_secondary: 'Typenschild per WhatsApp senden',
+        trust_1_top: '< 48h',
+        trust_1_sub: 'RFQ-Antwortzeit',
+        trust_2_top: '100% DE / EU',
+        trust_2_sub: 'Geprüfte Herkunft',
+        trust_3_sub: 'El Dorado / Werk',
+        trust_4_top: 'OEM & Legacy',
+        trust_4_sub: 'Neu & Generalüberholt',
+        spec_header: 'SOURCING-MONITOR · DE → CO',
+        spec_item1_desc: 'CPU 315-2 PN/DP · Serie S7-300 (Abgekündigt)',
+        spec_status_avail: 'Verfügbar DE',
+        spec_cond_label: 'ZUSTAND',
+        spec_item1_cond: 'Refurbished Zert.',
+        spec_lead_label: 'LUFTFRACHT',
+        spec_item1_lead: '5–7 Werktage',
+        spec_incoterm_label: 'INCOTERM',
+        spec_item2_desc: 'Industrie-Lichtschranke · Metallgehäuse',
+        spec_status_stock: 'Lager Deutschland',
+        spec_item2_cond: 'Neu OEM',
+        spec_item2_lead: '4–6 Werktage',
+        spec_footer_note: 'Reale Beispiele aus unserem deutschen Beschaffungsnetzwerk.',
+        spec_footer_cta: 'Anfragen →',
+        val1_num: '01 / ENGPASS- & ABGEKÜNDIGTE TEILE',
+        val1_title: 'Wenn der offizielle Kanal 8 bis 16 Wochen nennt',
+        val1_desc: 'Direkter Zugang zum deutschen Technischen Handel und Spezialisten für abgekündigte oder zertifiziert generalüberholte Baugruppen gegen teure Anlagenstillstände.',
+        val2_num: '02 / DIREKTER & SAUBERER EXPORT',
+        val2_title: 'Fakturierung in EUR ohne deutsche MwSt.',
+        val2_desc: 'Transparente Angebote steuerfrei im Export (0% MwSt.) gemäß EXW Deutschland, FCA Flughafen oder CIP El Dorado – bereit für die Verzollung in Kolumbien.',
+        val3_num: '03 / UNVERBINDLICHER TESTLAUF',
+        val3_title: 'Verfügbarkeit prüfen, bevor Sie entscheiden',
+        val3_desc: 'Keine Exklusivverträge, kein Mindestvolumen. Senden Sie uns 1–2 kritische Teilenummern und testen Sie unsere Reaktionszeit und Liefertransparenz aus Deutschland.',
+        brands_kicker: 'BESCHAFFUNGSKATALOG',
+        brands_title: 'Marken und Baugruppen in unserem Fokus',
+        brands_subtitle: 'Wir liefern sowohl herstellerübergreifende Automatisierungs- und Antriebstechnik als auch spezifische Ersatzteile für deutsche Maschinenanlagen in Kolumbien.',
+        brands_disclaimer: 'Takt Supply agiert als unabhängiger technischer Beschaffungsdienstleister (Sourcing) in Deutschland. Alle genannten Marken sind Eigentum ihrer jeweiligen Inhaber.',
+        ind_kicker: 'INDUSTRIEANWENDUNGEN',
+        ind_title: 'Industriebranchen, die wir beliefern',
+        ind_subtitle: 'Fokussiert auf Produktionswerke in Bogotá, Medellín, Cali und Barranquilla, in denen jede Stunde Maschinenstillstand hohe Kosten verursacht.',
+        ind1_title: 'Lebensmittel-, Getränke- & Fleischindustrie',
+        ind1_desc: 'Vakuumverpackung, Tiefziehanlagen, Abfüll- und Etikettierlinien im Dauerbetrieb mit höchsten Hygiene- und Verfügbarkeitsanforderungen.',
+        ind2_title: 'Kunststoff & Flexible Verpackungen',
+        ind2_desc: 'Spritzgießmaschinen, Extruder, Flexodruck, Temperierung, Proportionalventile und Servoantriebe für Folien- und Verpackungswerke.',
+        ind3_title: 'Druckindustrie & Kartonverarbeitung',
+        ind3_desc: 'Deutsche Offsetdruckmaschinen, Schneidemaschinen, Elektronikplatinen, Registersensoren und Mechanik aktueller sowie älterer Baureihen.',
+        ind4_title: 'Pharma- & Kosmetikindustrie',
+        ind4_desc: 'Rückverfolgbare OEM-Originalteile für GMP-/INVIMA-zertifizierte Produktionslinien ohne unzulässige Nachbauten.',
+        ind5_title: 'Holzindustrie & CNC-Metallbearbeitung',
+        ind5_desc: 'Bearbeitungszentren, Spindeln, Servoverstärker, CNC-Baugruppen, Laserschneidanlagen und Sicherheitstechnik.',
+        proc_kicker: 'OPERATIVER ABLAUF',
+        proc_title: 'So funktioniert die Beschaffung',
+        proc_subtitle: 'Ein direkter Prozess ohne unnötige Bürokratie – mit voller Transparenz von der Anfrage bis zur Luftfrachtankunft.',
+        proc1_tag: 'RFQ EINGANG',
+        proc1_title: 'Teilenummer oder Typenschild senden',
+        proc1_desc: 'Übermitteln Sie uns die exakte Artikelnummer (oder ein gut lesbares Foto des Typenschilds), die benötigte Menge und die Dringlichkeit.',
+        proc2_title: 'Prüfung im deutschen Netzwerk & Angebot',
+        proc2_desc: 'Wir prüfen reale Lagerbestände in Deutschland (Neu OEM oder zertifiziert generalüberholt) und senden innerhalb von 48 Stunden ein verbindliches EUR-Angebot.',
+        proc3_title: 'Luftfrachtversand mit Sendungsverfolgung',
+        proc3_desc: 'Direkter Luftfrachtversand ab Deutschland mit steuerfreier Handelsrechnung (0% MwSt.) und AWB an Ihren Zollagenten in El Dorado oder Ihr Werk.',
+        rfq_kicker: 'ANGEBOTSANFRAGE (RFQ)',
+        rfq_title: 'Fordern Sie Ihr erstes Angebot in 48h an',
+        rfq_subtitle: 'Unverbindlich. Testen Sie uns mit 1 oder 2 Teilenummern, die aktuell monatelange Lieferzeiten haben oder als abgekündigt gelten.',
+        contact_role: 'Technischer Industrieeinkauf',
+        contact_hours_label: 'Erreichbarkeit',
+        contact_hours_val: 'Mo–Fr · Überlappende Betreuung CET (Deutschland) & COT (Kolumbien).',
+        contact_whatsapp_btn: 'Per WhatsApp kontaktieren',
+        form_header: 'TECHNISCHES ANFRAGEFORMULAR (RFQ)',
+        form_name: 'Vollständiger Name *',
+        form_role: 'Position / Abteilung *',
+        role_opt1: 'Instandhaltung / Zuverlässigkeit',
+        role_opt2: 'Technischer Einkauf / Import',
+        role_opt3: 'Werksleitung / Betrieb',
+        role_opt4: 'Sonstige',
+        form_company: 'Unternehmen *',
+        form_city: 'Stadt in Kolumbien *',
+        form_email: 'Geschäftliche E-Mail *',
+        form_phone: 'Telefon / WhatsApp *',
+        form_parts_title: 'Angefragte Teilenummern *',
+        form_add_part: 'Weitere Position hinzufügen',
+        form_file_label: 'Foto vom Typenschild (Optional)',
+        form_file_hint: 'Klicken, um JPG, PNG oder PDF auszuwählen',
+        form_incoterm_label: 'Bevorzugter Incoterm',
+        incoterm_help: 'Beratung zum Versand gewünscht',
+        form_incoterm_note: 'Ihr Zollagent in Kolumbien verzollt direkt mit unserer Export-Handelsrechnung (0% deutsche MwSt.).',
+        form_submit: 'RFQ-Anfrage erstellen (48h)',
+        footer_rights: 'Unabhängige technische MRO-Beschaffung.',
+        footer_legal: 'Impressum / Rechtliches',
+        footer_privacy: 'Datenschutz',
+        modal_title: 'RFQ-ZUSAMMENFASSUNG ERSTELLT',
+        modal_intro: 'Ihre technische Anfrage ist bereit. Wählen Sie den gewünschten Kanal für eine Rückmeldung aus Deutschland innerhalb von 48 Stunden:',
+        modal_copy: 'Text kopieren',
+        modal_whatsapp: 'Per WhatsApp senden',
+        modal_email: 'Per E-Mail senden',
+        part_brand_ph: 'Marke (z.B. Siemens)',
+        part_ref_ph: 'Teilenummer / Referenz *',
+        part_qty_ph: 'Menge',
+        urg_normal: 'Regulärer Bedarf',
+        urg_urgent: 'Dringend / Stillstand',
+        urg_legacy: 'Abgekündigt / Refurb. OK',
+        brand_quote_cta: 'Marke anfragen →'
+      }
+    };
+
+    // ---------- BRAND CATALOG DATA ----------
+    const BRAND_CATEGORIES = [
+      { id: 'all', es: 'Todas las categorías', de: 'Alle Kategorien' },
+      { id: 'automation', es: 'Automatización y Control', de: 'Automatisierung & Steuerung' },
+      { id: 'motion', es: 'Movimiento, Neumática e Hidráulica', de: 'Antrieb, Pneumatik & Hydraulik' },
+      { id: 'sensors', es: 'Sensores y Seguridad', de: 'Sensorik & Sicherheit' },
+      { id: 'machinery', es: 'Maquinaria Alemana OEM', de: 'Deutscher Maschinenbau OEM' }
+    ];
+
+    const BRANDS = [
+      {
+        name: 'Siemens',
+        category: 'automation',
+        tagEs: 'PLC · CNC · Drives',
+        tagDe: 'SPS · CNC · Antriebe',
+        descEs: 'Simatic S7-300/400/1200/1500, Sinamics, Simodrive, HMI Comfort y módulos Sinumerik nuevos o legados.',
+        descDe: 'Simatic S7-300/400/1200/1500, Sinamics, Simodrive, HMI Panels und Sinumerik CNC-Baugruppen.'
+      },
+      {
+        name: 'Beckhoff',
+        category: 'automation',
+        tagEs: 'EtherCAT · IPC · I/O',
+        tagDe: 'EtherCAT · IPC · I/O',
+        descEs: 'Terminales EtherCAT, PCs industriales embebidos, servodrives AX5000/AX8000 y tarjetas TwinCAT.',
+        descDe: 'EtherCAT-Klemmen, Industrie-PCs, AX5000/AX8000 Servoverstärker und Steuerungsbaugruppen.'
+      },
+      {
+        name: 'Bosch Rexroth',
+        category: 'motion',
+        tagEs: 'Hidráulica · Servo · Lineal',
+        tagDe: 'Hydraulik · Servo · Linear',
+        descEs: 'Válvulas proporcionales, bombas axiales, servodrives IndraDrive y guías lineales de precisión.',
+        descDe: 'Proportionalventile, Axialkolbenpumpen, IndraDrive-Regler und Linearführungen.'
+      },
+      {
+        name: 'Festo',
+        category: 'motion',
+        tagEs: 'Neumática · Islas de Válvulas',
+        tagDe: 'Pneumatik · Ventilinseln',
+        descEs: 'Terminales de válvulas CPX/MPA, actuadores especiales, posicionadores y unidades de mantenimiento.',
+        descDe: 'CPX/MPA-Ventilinseln, Sonderzylinder, Stellungsregler und Druckluftaufbereitung.'
+      },
+      {
+        name: 'SEW-Eurodrive',
+        category: 'motion',
+        tagEs: 'Motorreductores · Variadores',
+        tagDe: 'Getriebemotoren · Umrichter',
+        descEs: 'Variadores Movidrive, Movitrac, Movimot, frenos electromagnéticos, encoders y repuestos por serie.',
+        descDe: 'Movidrive, Movitrac, Movimot, Bremsen, Geber und Ersatzteile nach Typenschild.'
+      },
+      {
+        name: 'SICK',
+        category: 'sensors',
+        tagEs: 'Sensórica · Cortinas · Encoders',
+        tagDe: 'Sensorik · Lichtgitter · Encoder',
+        descEs: 'Sensores fotoeléctricos, lectores de código, encoders absolutos y escáneres láser de seguridad.',
+        descDe: 'Lichtschranken, Codeleser, Absolutwertgeber und Sicherheits-Laserscanner.'
+      },
+      {
+        name: 'Pilz & Euchner',
+        category: 'sensors',
+        tagEs: 'Seguridad de Máquinas',
+        tagDe: 'Maschinensicherheit',
+        descEs: 'Relés PNOZ, controladores PNOZmulti, bloqueos codificados RFID y botoneras de habilitación.',
+        descDe: 'PNOZ-Sicherheitsrelais, PNOZmulti, RFID-Sicherheitsschalter und Zuhaltungen.'
+      },
+      {
+        name: 'IFM & Turck',
+        category: 'sensors',
+        tagEs: 'IO-Link · Proceso · Buses',
+        tagDe: 'IO-Link · Prozess · Feldbus',
+        descEs: 'Sensores de presión, flujo y temperatura sanitarios, maestros IO-Link y conectividad industrial M12.',
+        descDe: 'Druck-, Strömungs- und Temperatursensoren, IO-Link-Master und Feldbusmodule.'
+      },
+      {
+        name: 'Phoenix Contact & Weidmüller',
+        category: 'automation',
+        tagEs: 'Fuentes · Relés · Redes',
+        tagDe: 'Netzteile · Relais · Netzwerk',
+        descEs: 'Fuentes Quint Power, switches gestionables, aisladores de señal y electrónica de tablero.',
+        descDe: 'Quint-Stromversorgungen, Industrial Ethernet Switches, Trennverstärker und Relais.'
+      },
+      {
+        name: 'Multivac & Krones',
+        category: 'machinery',
+        tagEs: 'Empaque y Embotellado',
+        tagDe: 'Verpackung & Abfülltechnik',
+        descEs: 'Sellado, vacío, cuchillas, válvulas higiénicas y módulos electrónicos para líneas de alimentos y bebidas.',
+        descDe: 'Siegeltechnik, Vakuumkomponenten, Messer, Hygieneventile und Elektronikmodule.'
+      },
+      {
+        name: 'Heidelberg & Polar',
+        category: 'machinery',
+        tagEs: 'Artes Gráficas y Corte',
+        tagDe: 'Druck- & Schneidemaschinen',
+        descEs: 'Tarjetas electrónicas, servomotores, pinzas, sensores y neumáticos para prensas y guillotinas.',
+        descDe: 'Elektronikplatinen, Antriebe, Greifer und Sensorik für Offsetdruck und Schnellschneider.'
+      },
+      {
+        name: 'Arburg, Homag & Trumpf',
+        category: 'machinery',
+        tagEs: 'Inyección · Madera · Láser CNC',
+        tagDe: 'Spritzguss · Holz · Laser-CNC',
+        descEs: 'Componentes OEM y subproveedores alemanes para inyectoras de plástico, centros CNC y corte láser.',
+        descDe: 'OEM-Ersatzteile und deutsche Zulieferkomponenten für Spritzguss, Holz-CNC und Lasertechnik.'
+      }
+    ];
+
+    // ---------- LANGUAGE & UI RENDERING ----------
+    function setLanguage(lang) {
+      if (!I18N[lang]) return;
+      currentLang = lang;
+      document.documentElement.lang = lang;
+
+      const dict = I18N[lang];
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) {
+          el.textContent = dict[key];
+        }
+      });
+
+      // Update language toggle buttons
+      const pairs = [
+        ['lang-es', 'lang-de'],
+        ['lang-es-mobile', 'lang-de-mobile']
+      ];
+      pairs.forEach(([esId, deId]) => {
+        const esBtn = document.getElementById(esId);
+        const deBtn = document.getElementById(deId);
+        if (!esBtn || !deBtn) return;
+        if (lang === 'es') {
+          esBtn.className = 'px-2.5 py-1 rounded font-semibold transition-all bg-navy-900 text-white';
+          deBtn.className = 'px-2.5 py-1 rounded font-semibold transition-all text-slate-600 hover:text-navy-900';
+        } else {
+          deBtn.className = 'px-2.5 py-1 rounded font-semibold transition-all bg-navy-900 text-white';
+          esBtn.className = 'px-2.5 py-1 rounded font-semibold transition-all text-slate-600 hover:text-navy-900';
+        }
+      });
+
+      // Refresh dynamic sections
+      renderBrandTabs();
+      renderBrandsGrid();
+      updatePartRowPlaceholders();
+      if (!selectedFileName) {
+        const fileLabel = document.getElementById('file-label-text');
+        if (fileLabel) fileLabel.textContent = dict.form_file_hint;
+      }
+    }
+
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      const openIcon = document.getElementById('menu-icon-open');
+      const closeIcon = document.getElementById('menu-icon-close');
+      if (!menu) return;
+      const isHidden = menu.classList.toggle('hidden');
+      if (openIcon && closeIcon) {
+        openIcon.classList.toggle('hidden', !isHidden);
+        closeIcon.classList.toggle('hidden', isHidden);
+      }
+    }
+
+    // ---------- BRAND CATALOG ----------
+    function renderBrandTabs() {
+      const tabsContainer = document.getElementById('brand-tabs');
+      if (!tabsContainer) return;
+
+      tabsContainer.innerHTML = BRAND_CATEGORIES.map((cat) => {
+        const isActive = cat.id === activeCategory;
+        const label = currentLang === 'de' ? cat.de : cat.es;
+        const classes = isActive
+          ? 'px-3.5 py-2 rounded-md font-mono text-xs font-semibold bg-navy-900 text-white shadow-sm transition-all'
+          : 'px-3.5 py-2 rounded-md font-mono text-xs font-medium bg-white text-slate-600 border border-slate-200 hover:border-navy-900/40 hover:text-navy-900 transition-all';
+        return `<button type="button" onclick="selectBrandCategory('${cat.id}')" class="${classes}">${label}</button>`;
+      }).join('');
+    }
+
+    function selectBrandCategory(categoryId) {
+      activeCategory = categoryId;
+      renderBrandTabs();
+      renderBrandsGrid();
+    }
+
+    function renderBrandsGrid() {
+      const grid = document.getElementById('brands-grid');
+      if (!grid) return;
+
+      const filtered = activeCategory === 'all'
+        ? BRANDS
+        : BRANDS.filter((b) => b.category === activeCategory);
+
+      const ctaLabel = I18N[currentLang].brand_quote_cta;
+
+      grid.innerHTML = filtered.map((b) => {
+        const tag = currentLang === 'de' ? b.tagDe : b.tagEs;
+        const desc = currentLang === 'de' ? b.descDe : b.descEs;
+        const safeBrand = b.name.replace(/'/g, "\\'");
+        return `
+          <div class="p-5 rounded-lg bg-white border border-slate-200 hover:border-navy-900/30 shadow-sm flex flex-col justify-between transition-all">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <h3 class="text-base font-extrabold text-navy-900 tracking-tight">${b.name}</h3>
+                <span class="font-mono text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded bg-slate-100 text-slate-600">${tag}</span>
+              </div>
+              <p class="text-xs text-slate-600 leading-relaxed">${desc}</p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-end">
+              <button type="button" onclick="prefillBrandInRfq('${safeBrand}')" class="font-mono text-xs font-semibold text-[#EA580C] hover:text-[#C2410C] transition-colors">
+                ${ctaLabel}
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function prefillBrandInRfq(brandName) {
+      const firstBrandInput = document.querySelector('#parts-container .part-brand');
+      if (firstBrandInput && !firstBrandInput.value.trim()) {
+        firstBrandInput.value = brandName;
+      } else {
+        addPartRow(brandName);
+      }
+      const rfqSection = document.getElementById('rfq');
+      if (rfqSection) {
+        rfqSection.scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+
+    // ---------- DYNAMIC RFQ PART ROWS ----------
+    function addPartRow(prefillBrand = '') {
+      partRowCount += 1;
+      const rowId = `part-row-${partRowCount}`;
+      const container = document.getElementById('parts-container');
+      if (!container) return;
+
+      const dict = I18N[currentLang];
+      const row = document.createElement('div');
+      row.id = rowId;
+      row.className = 'part-row grid grid-cols-1 sm:grid-cols-12 gap-2.5 p-3 rounded-md bg-slate-50 border border-slate-200 items-center';
+      row.innerHTML = `
+        <div class="sm:col-span-3">
+          <input type="text" value="${prefillBrand}" placeholder="${dict.part_brand_ph}" class="part-brand w-full px-3 py-2 rounded border border-slate-300 bg-white text-xs font-medium focus:outline-none focus:border-[#EA580C]" />
+        </div>
+        <div class="sm:col-span-4">
+          <input type="text" required placeholder="${dict.part_ref_ph}" class="part-ref w-full px-3 py-2 rounded border border-slate-300 bg-white font-mono text-xs focus:outline-none focus:border-[#EA580C]" />
+        </div>
+        <div class="sm:col-span-2">
+          <input type="number" min="1" value="1" required placeholder="${dict.part_qty_ph}" class="part-qty w-full px-3 py-2 rounded border border-slate-300 bg-white font-mono text-xs focus:outline-none focus:border-[#EA580C]" />
+        </div>
+        <div class="sm:col-span-2">
+          <select class="part-urgency w-full px-2.5 py-2 rounded border border-slate-300 bg-white text-xs focus:outline-none focus:border-[#EA580C]">
+            <option value="Urgente / Parada" class="opt-urg">${dict.urg_urgent}</option>
+            <option value="Reposición normal" class="opt-norm" selected>${dict.urg_normal}</option>
+            <option value="Obsoleto / Refurb OK" class="opt-leg">${dict.urg_legacy}</option>
+          </select>
+        </div>
+        <div class="sm:col-span-1 flex justify-end">
+          <button type="button" onclick="removePartRow('${rowId}')" class="remove-part-btn p-1.5 rounded text-slate-400 hover:text-red-600 hover:bg-red-50 transition-colors" title="Eliminar fila" aria-label="Eliminar referencia">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          </button>
+        </div>
+      `;
+      container.appendChild(row);
+      refreshRemoveButtons();
+    }
+
+    function removePartRow(rowId) {
+      const container = document.getElementById('parts-container');
+      if (!container || container.querySelectorAll('.part-row').length <= 1) return;
+      const row = document.getElementById(rowId);
+      if (row) row.remove();
+      refreshRemoveButtons();
+    }
+
+    function refreshRemoveButtons() {
+      const rows = document.querySelectorAll('#parts-container .part-row');
+      rows.forEach((row) => {
+        const btn = row.querySelector('.remove-part-btn');
+        if (btn) {
+          btn.disabled = rows.length <= 1;
+          btn.classList.toggle('opacity-30', rows.length <= 1);
+          btn.classList.toggle('pointer-events-none', rows.length <= 1);
+        }
+      });
+    }
+
+    function updatePartRowPlaceholders() {
+      const dict = I18N[currentLang];
+      document.querySelectorAll('#parts-container .part-row').forEach((row) => {
+        const brand = row.querySelector('.part-brand');
+        const ref = row.querySelector('.part-ref');
+        const qty = row.querySelector('.part-qty');
+        const optUrg = row.querySelector('.opt-urg');
+        const optNorm = row.querySelector('.opt-norm');
+        const optLeg = row.querySelector('.opt-leg');
+        if (brand) brand.placeholder = dict.part_brand_ph;
+        if (ref) ref.placeholder = dict.part_ref_ph;
+        if (qty) qty.placeholder = dict.part_qty_ph;
+        if (optUrg) optUrg.textContent = dict.urg_urgent;
+        if (optNorm) optNorm.textContent = dict.urg_normal;
+        if (optLeg) optLeg.textContent = dict.urg_legacy;
+      });
+    }
+
+    function handleFileSelect(event) {
+      const file = event.target.files && event.target.files[0];
+      const label = document.getElementById('file-label-text');
+      if (file) {
+        selectedFileName = file.name;
+        if (label) label.textContent = `📎 ${file.name}`;
+      } else {
+        selectedFileName = '';
+        if (label) label.textContent = I18N[currentLang].form_file_hint;
+      }
+    }
+
+    // ---------- WHATSAPP & RFQ SUBMISSION ----------
+    function openQuickWhatsApp() {
+      const digits = WHATSAPP_NUMBER.replace(/\D/g, '');
+      const msg = currentLang === 'de'
+        ? 'Hallo Takt Supply, ich möchte eine technische Ersatzteilanfrage (RFQ) aus Kolumbien prüfen lassen.'
+        : 'Hola Takt Supply, quiero consultar disponibilidad y cotización (48h) de un repuesto industrial desde Alemania.';
+      window.open(`https://wa.me/${digits}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
+    }
+
+    function handleRfqSubmit(event) {
+      event.preventDefault();
+
+      const name = document.getElementById('rfq-name').value.trim();
+      const role = document.getElementById('rfq-role').value;
+      const company = document.getElementById('rfq-company').value.trim();
+      const city = document.getElementById('rfq-city').value.trim();
+      const email = document.getElementById('rfq-email').value.trim();
+      const phone = document.getElementById('rfq-phone').value.trim();
+      const incoterm = document.getElementById('rfq-incoterm').value;
+
+      const partLines = [];
+      document.querySelectorAll('#parts-container .part-row').forEach((row, index) => {
+        const brand = row.querySelector('.part-brand').value.trim() || 'N/E';
+        const ref = row.querySelector('.part-ref').value.trim();
+        const qty = row.querySelector('.part-qty').value.trim() || '1';
+        const urgency = row.querySelector('.part-urgency').value;
+        partLines.push(`${index + 1}. [${brand}] Ref: ${ref} | Cant: ${qty} | ${urgency}`);
+      });
+
+      const rfqCode = `RFQ-${new Date().toISOString().slice(0, 10).replace(/-/g, '')}-${Math.floor(100 + Math.random() * 900)}`;
+      const attachmentLine = selectedFileName
+        ? `Placa adjunta: ${selectedFileName} (adjuntar archivo en el mensaje)`
+        : 'Placa adjunta: No';
+
+      const summary = [
+        `=== TAKT SUPPLY · ${rfqCode} ===`,
+        `Empresa: ${company} (${city}, CO)`,
+        `Contacto: ${name} · ${role}`,
+        `Email: ${email}`,
+        `Tel/WA: ${phone}`,
+        `Incoterm: ${incoterm} (0% MwSt)`,
+        `${attachmentLine}`,
+        `----------------------------------------`,
+        `REFERENCIAS SOLICITADAS:`,
+        ...partLines
+      ].join('\n');
+
+      const summaryEl = document.getElementById('rfq-summary-text');
+      if (summaryEl) summaryEl.textContent = summary;
+
+      const digits = WHATSAPP_NUMBER.replace(/\D/g, '');
+      const waLink = document.getElementById('modal-whatsapp-link');
+      if (waLink) {
+        waLink.href = `https://wa.me/${digits}?text=${encodeURIComponent(summary)}`;
+      }
+
+      const mailtoLink = document.getElementById('modal-mailto-link');
+      if (mailtoLink) {
+        const subject = `${rfqCode} · Cotización Repuestos · ${company}`;
+        mailtoLink.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(summary)}`;
+      }
+
+      const modal = document.getElementById('rfq-modal');
+      if (modal) {
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+    }
+
+    function closeRfqModal() {
+      const modal = document.getElementById('rfq-modal');
+      if (modal) {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+    }
+
+    function copyRfqSummary() {
+      const summaryEl = document.getElementById('rfq-summary-text');
+      const labelEl = document.getElementById('copy-rfq-label');
+      if (!summaryEl) return;
+
+      navigator.clipboard.writeText(summaryEl.textContent).then(() => {
+        if (labelEl) {
+          const original = I18N[currentLang].modal_copy;
+          labelEl.textContent = currentLang === 'de' ? 'Kopiert ✓' : 'Copiado ✓';
+          setTimeout(() => {
+            labelEl.textContent = original;
+          }, 2200);
+        }
+      });
+    }
+
+    // ---------- LEGAL / IMPRESSUM MODAL ----------
+    function openLegalModal(type) {
+      const modal = document.getElementById('legal-modal');
+      const title = document.getElementById('legal-modal-title');
+      const body = document.getElementById('legal-modal-body');
+      if (!modal || !title || !body) return;
+
+      if (type === 'impressum') {
+        title.textContent = currentLang === 'de' ? 'Impressum / Rechtliche Angaben' : 'Aviso Legal / Impressum';
+        body.innerHTML = `
+          <p class="font-semibold text-navy-900">Takt Supply — Industrial Technical Sourcing</p>
+          <p><strong>Responsable / Verantwortlich:</strong> Sebastián Agudelo<br/>Operación base: Leipzig, Sachsen, Deutschland</p>
+          <p><strong>Contacto / Kontakt:</strong><br/>E-Mail: <a href="mailto:${CONTACT_EMAIL}" class="text-[#EA580C] underline">${CONTACT_EMAIL}</a><br/>Tel / WhatsApp: +49 174 1754020</p>
+          <p class="text-xs text-slate-500 pt-2 border-t border-slate-100">
+            Takt Supply actúa como proveedor independiente de abastecimiento técnico (MRO Sourcing) para exportación B2B. No somos distribuidores oficiales ni representantes exclusivos de los fabricantes citados; todas las marcas registradas pertenecen a sus respectivos titulares.
+          </p>
+        `;
+      } else {
+        title.textContent = currentLang === 'de' ? 'Datenschutzhinweis (DSGVO)' : 'Política de Privacidad (RGPD / Habeas Data)';
+        body.innerHTML = `
+          <p>Los datos corporativos y referencias técnicas suministrados mediante nuestro formulario RFQ, correo electrónico o WhatsApp se utilizan exclusivamente para tramitar cotizaciones B2B, verificar stock en Europa y coordinar despachos internacionales.</p>
+          <p>No compartimos tus datos de contacto con terceros con fines publicitarios ni realizamos envíos de spam. Puedes solicitar en cualquier momento la actualización o eliminación de tus registros escribiendo a <a href="mailto:${CONTACT_EMAIL}" class="text-[#EA580C] underline">${CONTACT_EMAIL}</a>.</p>
+        `;
+      }
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeLegalModal() {
+      const modal = document.getElementById('legal-modal');
+      if (modal) {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+    }
+
+    // ---------- INITIALIZATION ----------
+    document.addEventListener('DOMContentLoaded', () => {
+      const yearEl = document.getElementById('footer-year');
+      if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+      renderBrandTabs();
+      renderBrandsGrid();
+      addPartRow();
+
+      // Close modals on backdrop click or Escape key
+      ['rfq-modal', 'legal-modal'].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.addEventListener('click', (e) => {
+            if (e.target === el) {
+              el.classList.add('hidden');
+              el.classList.remove('flex');
+            }
+          });
+        }
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeRfqModal();
+          closeLegalModal();
+        }
+      });
+    });
+  </script>
+</body>
+</html>
