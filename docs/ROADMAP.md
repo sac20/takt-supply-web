@@ -46,7 +46,7 @@ Tablero centralizado por departamentos (**IT, Marketing, SEO y Legal**) con las 
 | `MKT-03` | Marketing + SEO | Crear 6 landing pages comerciales bilingües (12 páginas ES+DE: Descatalogados, Siemens, Festo, SEW, Bosch Rexroth, Alimentos/Empaque) | Captación orgánica de nicho con alta intención de compra | Completado (#12, #13) |
 | `MKT-04` | Marketing | Estrategia B2B sin redes personales (Email corporativo + WhatsApp Business + SEO/Google Ads), correos Lote 1 y pestaña `Prospeccion_B2B` | Generación de demanda outbound/inbound | Completado (#14) |
 | `IT-03` | IT | Configurar GitHub Actions para validación automática (HTML, enlaces rotos, build CSS, DSGVO) y etiquetas de Issues | Flujo profesional de calidad continua | Completado (#11) |
-| `LEG-04` | Legal | Redactar borrador de condiciones generales B2B (AGB / validez de cotización / Incoterms) para revisión legal | Claridad contractual en operaciones de exportación | Pendiente |
+| `LEG-04` | Legal | Publicar borrador estructurado de condiciones generales B2B (`/agb/` DE/ES: § 14 BGB, RFQ no vinculante, Incoterms® 2020, 0% MwSt) — pendiente revisión jurídica final | Claridad contractual en operaciones de exportación | Completado (#15) |
 
 ---
 

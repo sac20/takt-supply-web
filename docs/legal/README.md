@@ -23,7 +23,7 @@
 - [x] **LEG-01 (P0):** Eliminar peticiones a `fonts.googleapis.com` / `fonts.gstatic.com` auto-hospedando las fuentes localmente (verificado: 0 peticiones externas en navegador).
 - [x] **LEG-02 (P0):** Publicar páginas independientes `/impressum/` y `/datenschutz/` (bilingües DE/ES) accesibles en 1 clic desde el footer.
 - [ ] **LEG-03 (P1):** Revisar y completar campos obligatorios del *Impressum* (razón social/titular, dirección física completa en Leipzig, contacto, registro/`USt-IdNr.` si aplica) y validación jurídica final de *Datenschutzerklärung* (GitHub Pages, email, WhatsApp, formulario RFQ, derechos DSGVO + Ley 1581 Colombia).
-- [ ] **LEG-04 (P2):** Preparar borrador de términos B2B (*AGB* / alcance de cotizaciones / Incoterms / exención de venta al consumidor B2C) para validación jurídica.
+- [x] **LEG-04 (P2):** Publicado borrador estructurado bilingüe (DE/ES) de Condiciones Generales B2B en `/agb/` (alcance exclusivo § 14 BGB, RFQ no vinculante, Incoterms® 2020, exportación EUR 0% MwSt, inspección § 377 HGB). *(Marcar para validación jurídica profesional junto con `LEG-03`).*
 
 ## 4. Verificación Técnica DSGVO (con Chrome DevTools)
 Cada vez que se publique un cambio en `main`, comprobar en modo incógnito:

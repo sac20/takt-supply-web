@@ -912,6 +912,7 @@ ${JSON.stringify(jsonLd, null, 2)}
         <a href="${isDe ? landing.slugEs : landing.slugDe}" class="hover:text-white underline decoration-slate-600 underline-offset-2">${isDe ? 'Español' : 'Deutsch'}</a>
         <a href="/impressum/" class="hover:text-white underline decoration-slate-600 underline-offset-2">Impressum</a>
         <a href="/datenschutz/" class="hover:text-white underline decoration-slate-600 underline-offset-2">${isDe ? 'Datenschutz' : 'Privacidad / DSGVO'}</a>
+        <a href="/agb/" class="hover:text-white underline decoration-slate-600 underline-offset-2">${isDe ? 'AGB (B2B)' : 'Condiciones B2B'}</a>
       </div>
     </div>
   </footer>

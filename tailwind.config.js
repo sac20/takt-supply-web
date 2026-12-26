@@ -8,6 +8,7 @@ module.exports = {
     "./sectores/**/*.html",
     "./impressum/**/*.html",
     "./datenschutz/**/*.html",
+    "./agb/**/*.html",
     "./assets/js/**/*.js",
     "./_admin/public/**/*.{html,js}"
   ],
