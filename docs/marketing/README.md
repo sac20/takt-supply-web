@@ -20,7 +20,7 @@
 - [x] **MKT-01 (P1):** Creado Google Sheet maestro (`RFQ_Pipeline`, ID `1hL4VmE7ebQ97W-5yzcp8anWWFOx-wNSa0aSZWKwKZGI`), script de Google Apps Script ([docs/it/rfq-apps-script.gs](../it/rfq-apps-script.gs)) y soporte de envío directo en `assets/js/main.js` (ver guía [docs/it/SETUP-INTEGRACIONES.md](../it/SETUP-INTEGRACIONES.md)).
 - [x] **MKT-02 (P1):** Integrado soporte para Cloudflare Web Analytics sin cookies en `assets/js/main.js` y documentado en `/datenschutz/`.
 - [x] **MKT-03 (P2):** Publicadas las 6 landing pages comerciales bilingües (12 páginas ES/DE) mediante generador modular `scripts/build-landings.mjs` (`npm run build:landings`): Descatalogados, Siemens, Festo, SEW-Eurodrive, Bosch Rexroth y Sector Alimentos/Empaque.
-- [x] **MKT-04 (P2):** Creada estrategia B2B completa, secuencias/plantillas Outbound y calendario LinkedIn de 4 semanas en [docs/marketing/ESTRATEGIA-B2B-MKT04.md](./ESTRATEGIA-B2B-MKT04.md), más pestaña `Prospeccion_B2B` en el Google Sheet maestro.
+- [x] **MKT-04 (P2):** Estrategia B2B 100% marca (sin LinkedIn personal): Email corporativo (`cotizaciones@taktsupply.de`), kit WhatsApp Business (`+49 174 1754020`) y SEO/Google en [ESTRATEGIA-B2B-MKT04.md](./ESTRATEGIA-B2B-MKT04.md), correos listos en [CORREOS-LOTE-1.md](./CORREOS-LOTE-1.md) y pestaña `Prospeccion_B2B` en Google Sheets.
 - [x] **MKT-05 (P2):** Construida hoja de seguimiento de leads/RFQ en Google Sheets (`RFQ_Pipeline` con validación de estados).
 
 ## 4. Mensajes Clave y Glosario Aprobado
