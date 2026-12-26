@@ -1,0 +1,37 @@
+name: Takt Supply QA & DSGVO Guard
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  qa-check:
+    name: Build CSS, Validate JS, SEO & DSGVO
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build Tailwind CSS
+        run: npm run build:css
+
+      - name: Check JavaScript syntax
+        run: |
+          node --check assets/js/main.js
+          node --check _admin/server.js
+          node --check _admin/public/app.js
+
+      - name: Run QA, SEO & DSGVO Guard
+        run: npm run qa

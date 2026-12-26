@@ -25,7 +25,7 @@
 - [x] **SEO-02 (P1 — soporte IT):** Implementar estructura de rutas bilingües (`/` y `/de/`).
 - [x] **MKT-01 (P1 — soporte IT):** Conectado formulario RFQ a Google Apps Script + Google Sheets (`RFQ_Pipeline`) con alerta inmediata por correo.
 - [x] **IT-04 (P1 — Admin Command Center):** Construido panel de administración local privado en `_admin/` (`npm run admin` → `http://127.0.0.1:3030`, excluido de GitHub Pages por prefijo `_` y `.cache/` en `.gitignore`), integrando Roadmap, 4 Departamentos, CRM RFQ de Google Sheets, Monitor HTTPS/DSGVO en vivo y Radar SEO/Landings P2.
-- [ ] **IT-03 (P2):** Configurar GitHub Actions (build automático a GitHub Pages + validación de enlaces/HTML) y etiquetas de Issues por departamento.
+- [x] **IT-03 (P2):** Configurado `scripts/qa-check.mjs` (`npm run qa`) y GitHub Actions (`.github/workflows/qa.yml`) para validar build CSS, sintaxis JS, 0 fugas DSGVO, SEO (`canonical`, `JSON-LD`, `sitemap.xml`) y enlaces internos en cada push/PR.
 
 ## 4. Registro de Decisiones Técnicas (ADR)
 - **ADR-001 (Fase 0):** Mantener hosting estático en GitHub Pages (`taktsupply.de`) por simplicidad, costo cero y alta disponibilidad, asegurando que cualquier paso futuro a build/SSG genere salida estática compatible.

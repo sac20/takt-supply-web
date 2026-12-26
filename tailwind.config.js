@@ -3,6 +3,9 @@ module.exports = {
   content: [
     "./index.html",
     "./de/**/*.html",
+    "./repuestos-descatalogados/**/*.html",
+    "./marcas/**/*.html",
+    "./sectores/**/*.html",
     "./impressum/**/*.html",
     "./datenschutz/**/*.html",
     "./assets/js/**/*.js",

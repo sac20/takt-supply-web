@@ -6,7 +6,8 @@
   "scripts": {
     "admin": "node _admin/server.js",
     "build:css": "tailwindcss -i ./src/input.css -o ./assets/css/styles.css --minify",
-    "watch:css": "tailwindcss -i ./src/input.css -o ./assets/css/styles.css --watch"
+    "watch:css": "tailwindcss -i ./src/input.css -o ./assets/css/styles.css --watch",
+    "qa": "node scripts/qa-check.mjs"
   },
   "devDependencies": {
     "tailwindcss": "^3.4.17"
