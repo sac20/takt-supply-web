@@ -17,11 +17,11 @@
 4. **Cobertura de nichos (`Medio`):** Una sola landing cubre la propuesta general, pero páginas específicas por sector (alimentos, manufactura, minería, energía, empaque) o tipo de urgencia mejoran tanto la tasa de conversión como el SEO.
 
 ## 3. Backlog Marketing & RFQ
-- [ ] **MKT-01 (P1):** Auditar y optimizar UX del formulario RFQ (campos esenciales, validación amigable y envío directo sin depender exclusivamente de `mailto:`).
-- [ ] **MKT-02 (P1):** Definir e implementar analítica respetuosa con privacidad/DSGVO (sin cookies invasivas) + eventos de conversión (clic WhatsApp, inicio RFQ, envío RFQ).
-- [ ] **MKT-03 (P2):** Diseñar arquitectura de páginas comerciales por sector industrial y/o marcas prioritarias (coordinado con SEO).
+- [x] **MKT-01 (P1):** Creado Google Sheet maestro (`RFQ_Pipeline`, ID `1hL4VmE7ebQ97W-5yzcp8anWWFOx-wNSa0aSZWKwKZGI`), script de Google Apps Script ([docs/it/rfq-apps-script.gs](../it/rfq-apps-script.gs)) y soporte de envío directo en `assets/js/main.js` (ver guía [docs/it/SETUP-INTEGRACIONES.md](../it/SETUP-INTEGRACIONES.md)).
+- [x] **MKT-02 (P1):** Integrado soporte para Cloudflare Web Analytics sin cookies en `assets/js/main.js` y documentado en `/datenschutz/`.
+- [ ] **MKT-03 (P2):** Diseñar arquitectura de páginas comerciales por sector industrial y/o marcas prioritarias (plan inicial en pestaña `Plan_Landings_P2` del Google Sheet).
 - [ ] **MKT-04 (P2):** Crear calendario editorial B2B para LinkedIn y kit de mensajes de prospección para jefes de mantenimiento/compras en Colombia.
-- [ ] **MKT-05 (P2):** Construir hoja de seguimiento de leads/RFQ (Google Sheets) con estados (`Recibido`, `Cotizando en DE`, `Oferta enviada`, `Ganado/Perdido`).
+- [x] **MKT-05 (P2):** Construida hoja de seguimiento de leads/RFQ en Google Sheets (`RFQ_Pipeline` con validación de estados).
 
 ## 4. Mensajes Clave y Glosario Aprobado
 - **Idioma principal comercial:** Español técnico colombiano/latinoamericano (evitar modismos informales; priorizar terminología de mantenimiento y compras: *número de parte / referencia, tiempo de entrega / lead time, parada de planta, repuesto obsoleto/descatalogado, cotización formal / RFQ*).

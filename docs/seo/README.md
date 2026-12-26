@@ -22,5 +22,5 @@
 - [x] **SEO-01 (P0):** Añadir `canonical`, Open Graph, Twitter Cards, `Organization` JSON-LD, crear `sitemap.xml` y declarar `Sitemap:` en `robots.txt`.
 - [x] **SEO-02 (P1):** Diseñar e implementar arquitectura bilingüe indexable (`/` para ES y `/de/` para DE) con etiquetas `hreflang` recíprocas (`es-CO`, `es`, `de-DE`, `de`, `x-default`) y `sitemap.xml` multilingüe.
 - [x] **SEO-03 (P1):** Enriquecer datos estructurados JSON-LD (`Organization`, `Service` en ES y DE) y generar imagen social corporativa `og:image` `1200x630` (`/assets/og-image.png`).
-- [ ] **SEO-04 (P1):** Investigar y documentar matriz inicial de palabras clave B2B (ES para Colombia + DE para Alemania) y vincular Google Search Console.
+- [x] **SEO-04 (P1):** Matriz inicial de 24 palabras clave B2B (16 ES Colombia + 8 DE Alemania) y plan de 6 landing pages P2 publicados en Google Sheets (`Takt Supply — Operación RFQ & SEO B2B`, pestañas `SEO_Keywords_ES_DE` y `Plan_Landings_P2`).
 - [ ] **SEO-05 (P2):** Crear páginas de destino temáticas por sectores industriales y familias de componentes críticos.

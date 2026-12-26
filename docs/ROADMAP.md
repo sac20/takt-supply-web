@@ -30,10 +30,11 @@ Tablero centralizado por departamentos (**IT, Marketing, SEO y Legal**) con las 
 | :--- | :--- | :--- | :--- | :--- |
 | `SEO-02` | SEO + IT | Separar versiones ES y DE en URLs indexables (ej. `/` para ES y `/de/` para DE) con etiquetas `hreflang` recíprocas | Permite que Google indexe ambos idiomas correctamente | Completado (#6) |
 | `IT-02` | IT | Modularizar `index.html` (~1.948 líneas) separando estilos, scripts y contenido reutilizable (header/footer) | Mantenibilidad para sitio multi-página | Completado (#5) |
-| `MKT-01` | Marketing + IT | Evaluar y mejorar flujo RFQ (reducir fricción de doble paso y opcionalmente registrar solicitudes en correo/webhook o Google Sheets) | Más cotizaciones completas y trazabilidad comercial | Pendiente |
+| `MKT-01` | Marketing + IT | Evaluar y mejorar flujo RFQ (envío directo a Google Apps Script + registro en Google Sheets + alerta por correo) | Más cotizaciones completas y trazabilidad comercial | Completado (#8) |
 | `SEO-03` | SEO | Ampliar Schema.org con `Organization`, `Service` y `FAQPage` (además de `WebSite`) | Mejor comprensión semántica y rich snippets | Completado (#7) |
-| `LEG-03` | Legal | Completar y validar datos legales obligatorios en Impressum + avisos DSGVO (GitHub Pages, WhatsApp `wa.me`, email) y Ley 1581 (Colombia) | Blindaje jurídico transfronterizo | Pendiente |
-| `MKT-02` | Marketing | Instalar analítica sin cookies compatible con DSGVO (o plan de medición sin banners invasivos) | Visibilidad real de tráfico y conversión RFQ | Pendiente |
+| `LEG-03` | Legal | Completar y validar datos legales obligatorios en Impressum (`USt-IdNr.` y dirección postal en Leipzig cuando estén disponibles) | Blindaje jurídico transfronterizo | En espera (`USt-IdNr.`) |
+| `MKT-02` | Marketing | Instalar analítica sin cookies compatible con DSGVO (Cloudflare Web Analytics + actualización en `/datenschutz/`) | Visibilidad real de tráfico y conversión RFQ | Completado (#9) |
+| `SEO-04` | SEO | Crear matriz inicial de palabras clave B2B (ES/DE) en Google Sheets + plan de landings P2 | Hoja de ruta clara de captación orgánica | Completado (#10) |
 
 ---
 

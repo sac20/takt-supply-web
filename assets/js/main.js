@@ -10,6 +10,20 @@ let activeModalEl = null;
 const WHATSAPP_NUMBER = '+491741754020';
 const CONTACT_EMAIL = 'cotizaciones@taktsupply.de';
 
+// Optional Integrations (ver docs/it/SETUP-INTEGRACIONES.md)
+// Mientras estén vacíos, el sitio opera 100% local con 0 peticiones externas.
+const RFQ_ENDPOINT_URL = '';
+const CF_ANALYTICS_TOKEN = '';
+
+function initCloudflareAnalytics() {
+  if (!CF_ANALYTICS_TOKEN) return;
+  const s = document.createElement('script');
+  s.defer = true;
+  s.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+  s.setAttribute('data-cf-beacon', JSON.stringify({ token: CF_ANALYTICS_TOKEN }));
+  document.head.appendChild(s);
+}
+
 // Screen-reader status announcements (Barrierefreiheit)
 function announceStatus(message) {
   const region = document.getElementById('a11y-live-region');
@@ -661,12 +675,14 @@ function handleRfqSubmit(event) {
   const incoterm = document.getElementById('rfq-incoterm').value;
 
   const partLines = [];
+  const itemsPayload = [];
   document.querySelectorAll('#parts-container .part-row').forEach((row, index) => {
     const brand = row.querySelector('.part-brand').value.trim() || 'N/E';
     const ref = row.querySelector('.part-ref').value.trim();
     const qty = row.querySelector('.part-qty').value.trim() || '1';
     const urgency = row.querySelector('.part-urgency').value;
     partLines.push(`${index + 1}. [${brand}] Ref: ${ref} | Cant: ${qty} | ${urgency}`);
+    itemsPayload.push({ brand, part: ref, qty, urgency });
   });
 
   const rfqCode = `RFQ-${new Date().toISOString().slice(0, 10).replace(/-/g, '')}-${Math.floor(100 + Math.random() * 900)}`;
@@ -689,6 +705,39 @@ function handleRfqSubmit(event) {
 
   const summaryEl = document.getElementById('rfq-summary-text');
   if (summaryEl) summaryEl.textContent = summary;
+
+  // Direct submission to Google Apps Script -> Google Sheet + Email alert (when configured)
+  if (RFQ_ENDPOINT_URL) {
+    const payload = {
+      rfqCode,
+      lang: currentLang,
+      name,
+      role,
+      company,
+      city,
+      email,
+      phone,
+      incoterm,
+      fileName: selectedFileName || '',
+      items: itemsPayload,
+      itemsSummary: partLines.join('\n'),
+      notes: `Cargo: ${role}`
+    };
+    fetch(RFQ_ENDPOINT_URL, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(payload)
+    }).then(() => {
+      announceStatus(
+        currentLang === 'de'
+          ? 'RFQ automatisch im Takt-Supply-System registriert.'
+          : 'RFQ registrada automáticamente en el sistema de Takt Supply.'
+      );
+    }).catch(() => {
+      // Fallback: WhatsApp & Email links in modal remain available
+    });
+  }
 
   const digits = WHATSAPP_NUMBER.replace(/\D/g, '');
   const waLink = document.getElementById('modal-whatsapp-link');
@@ -795,6 +844,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const yearEl = document.getElementById('footer-year');
   if (yearEl) yearEl.textContent = new Date().getFullYear();
 
+  initCloudflareAnalytics();
   renderBrandTabs();
   renderBrandsGrid();
   addPartRow();
