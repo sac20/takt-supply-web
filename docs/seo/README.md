@@ -20,7 +20,7 @@
 
 ## 3. Backlog SEO
 - [x] **SEO-01 (P0):** Añadir `canonical`, Open Graph, Twitter Cards, `Organization` JSON-LD, crear `sitemap.xml` y declarar `Sitemap:` en `robots.txt`.
-- [ ] **SEO-02 (P1):** Diseñar e implementar arquitectura bilingüe indexable (`/` para ES y `/de/` para DE) con etiquetas `hreflang` recíprocas (`es-CO`, `es`, `de-DE`, `x-default`).
-- [ ] **SEO-03 (P1):** Enriquecer datos estructurados JSON-LD (`Service`, `FAQPage`) y añadir imagen `og:image` `1200x630`.
+- [x] **SEO-02 (P1):** Diseñar e implementar arquitectura bilingüe indexable (`/` para ES y `/de/` para DE) con etiquetas `hreflang` recíprocas (`es-CO`, `es`, `de-DE`, `de`, `x-default`) y `sitemap.xml` multilingüe.
+- [x] **SEO-03 (P1):** Enriquecer datos estructurados JSON-LD (`Organization`, `Service` en ES y DE) y generar imagen social corporativa `og:image` `1200x630` (`/assets/og-image.png`).
 - [ ] **SEO-04 (P1):** Investigar y documentar matriz inicial de palabras clave B2B (ES para Colombia + DE para Alemania) y vincular Google Search Console.
 - [ ] **SEO-05 (P2):** Crear páginas de destino temáticas por sectores industriales y familias de componentes críticos.
