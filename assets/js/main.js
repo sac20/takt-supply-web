@@ -12,7 +12,7 @@ const CONTACT_EMAIL = 'cotizaciones@taktsupply.de';
 
 // Optional Integrations (ver docs/it/SETUP-INTEGRACIONES.md)
 // Mientras estén vacíos, el sitio opera 100% local con 0 peticiones externas.
-const RFQ_ENDPOINT_URL = '';
+const RFQ_ENDPOINT_URL = 'https://script.google.com/macros/s/AKfycbz1uyV54Wca6v-2qI3MBe58xVncDHaLkKk6XqGTuUKs0y2Qebro3W-pyVux4FI8_6-m/exec';
 const CF_ANALYTICS_TOKEN = '';
 
 function initCloudflareAnalytics() {
@@ -716,7 +716,7 @@ function handleRfqSubmit(event) {
       company,
       city,
       email,
-      phone,
+      phone: phone && phone.startsWith('+') ? `'${phone}` : phone,
       incoterm,
       fileName: selectedFileName || '',
       items: itemsPayload,

@@ -39,7 +39,7 @@ function doPost(e) {
       data.company || '',
       data.email || '',
       data.city || '',
-      data.phone || '',
+      data.phone ? (String(data.phone).startsWith('+') ? "'" + data.phone : data.phone) : '',
       data.incoterm || '',
       itemsResumen,
       data.fileName || '',
