@@ -1,0 +1,56 @@
+# Roadmap Maestro — Takt Supply (`taktsupply.de`)
+
+Tablero centralizado por departamentos (**IT, Marketing, SEO y Legal**) con las prioridades iniciales derivadas de la auditoría de Fase 0 sobre el estado actual del repositorio.
+
+---
+
+## Mapa de Departamentos
+
+- **IT:** [docs/it/README.md](./it/README.md) — Skill `.agents/skills/takt-it`
+- **Marketing & Conversión RFQ:** [docs/marketing/README.md](./marketing/README.md) — Skill `.agents/skills/takt-marketing`
+- **SEO:** [docs/seo/README.md](./seo/README.md) — Skill `.agents/skills/takt-seo`
+- **Legal & Cumplimiento:** [docs/legal/README.md](./legal/README.md) — Skill `.agents/skills/takt-legal`
+
+---
+
+## Prioridades P0 — Críticas (Cumplimiento, Base Técnica e Indexación)
+
+| ID | Depto | Tarea | Impacto | Estado |
+| :--- | :--- | :--- | :--- | :--- |
+| `LEG-01` | Legal + IT | Auto-hospedar Google Fonts localmente (`/assets/fonts/`) y eliminar peticiones a `fonts.googleapis.com` / `fonts.gstatic.com` | Elimina riesgo directo de *Abmahnung* (DSGVO en Alemania) | Pendiente |
+| `LEG-02` | Legal + IT | Extraer **Impressum** y **Datenschutz / Privacidad** de modales JS a páginas dedicadas (`/impressum/`, `/datenschutz/`) enlazadas desde el footer | Cumplimiento estándar § 5 DDG y DSGVO + accesibilidad directa | Pendiente |
+| `IT-01` | IT | Reemplazar Tailwind Play CDN (`cdn.tailwindcss.com`) por CSS compilado localmente en producción | Mejora LCP/rendimiento y elimina dependencia externa en runtime | Pendiente |
+| `SEO-01` | SEO | Añadir `<link rel="canonical">`, Open Graph (`og:*`), Twitter Cards, `sitemap.xml` y directiva `Sitemap:` en `robots.txt` | Indexación limpia y vista previa profesional al compartir en LinkedIn/WhatsApp | Pendiente |
+
+---
+
+## Prioridades P1 — Alto Valor (Crecimiento B2B, SEO Bilingüe y Conversión RFQ)
+
+| ID | Depto | Tarea | Impacto | Estado |
+| :--- | :--- | :--- | :--- | :--- |
+| `SEO-02` | SEO + IT | Separar versiones ES y DE en URLs indexables (ej. `/` para ES y `/de/` para DE) con etiquetas `hreflang` recíprocas | Permite que Google indexe ambos idiomas correctamente | Pendiente |
+| `IT-02` | IT | Modularizar `index.html` (~1.948 líneas) separando estilos, scripts y contenido reutilizable (header/footer) | Mantenibilidad para sitio multi-página | Pendiente |
+| `MKT-01` | Marketing + IT | Evaluar y mejorar flujo RFQ (reducir fricción de doble paso y opcionalmente registrar solicitudes en correo/webhook o Google Sheets) | Más cotizaciones completas y trazabilidad comercial | Pendiente |
+| `SEO-03` | SEO | Ampliar Schema.org con `Organization`, `Service` y `FAQPage` (además de `WebSite`) | Mejor comprensión semántica y rich snippets | Pendiente |
+| `LEG-03` | Legal | Completar y validar datos legales obligatorios en Impressum + avisos DSGVO (GitHub Pages, WhatsApp `wa.me`, email) y Ley 1581 (Colombia) | Blindaje jurídico transfronterizo | Pendiente |
+| `MKT-02` | Marketing | Instalar analítica sin cookies compatible con DSGVO (o plan de medición sin banners invasivos) | Visibilidad real de tráfico y conversión RFQ | Pendiente |
+
+---
+
+## Prioridades P2 — Escalado y Autoridad B2B
+
+| ID | Depto | Tarea | Impacto | Estado |
+| :--- | :--- | :--- | :--- | :--- |
+| `MKT-03` | Marketing + SEO | Crear landing pages específicas por sector industrial / marcas críticas de repuestos | Captación orgánica de nicho con alta intención de compra | Pendiente |
+| `MKT-04` | Marketing | Definir estrategia y calendario de contenido B2B en LinkedIn (casos de abastecimiento, tiempos de entrega, logística Alemania → Colombia) | Generación de demanda outbound/inbound | Pendiente |
+| `IT-03` | IT | Configurar GitHub Actions para validación automática (HTML, enlaces rotos, build CSS) y etiquetas de Issues (`it`, `marketing`, `seo`, `legal`) | Flujo profesional de calidad continua | Pendiente |
+| `LEG-04` | Legal | Redactar borrador de condiciones generales B2B (AGB / validez de cotización / Incoterms) para revisión legal | Claridad contractual en operaciones de exportación | Pendiente |
+
+---
+
+## Cómo trabajar con Antigravity en este proyecto
+
+- **Por departamento:** Pide directamente *"Trabajemos en `LEG-01`"* o *"Audita el SEO de la home"*; Antigravity activará el skill correspondiente (`.agents/skills/takt-*`).
+- **En paralelo:** Usa `/teamwork` cuando quieras ejecutar tareas independientes entre departamentos (por ejemplo, IT + SEO + Legal a la vez).
+- **Antes de cambios grandes:** Usa `/plan` o `/grill-me` (por ejemplo, antes de definir la arquitectura multi-página ES/DE).
+- **Verificación real:** Usa Chrome DevTools / `/browser` para comprobar rendimiento, responsive y cero peticiones externas no autorizadas antes de publicar en `main`.
