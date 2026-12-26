@@ -463,6 +463,13 @@ function selectBrandCategory(categoryId) {
   announceStatus(msg);
 }
 
+const BRAND_LANDINGS = {
+  'Siemens': { es: '/marcas/siemens-automatizacion/', de: '/de/marken/siemens/' },
+  'Bosch Rexroth': { es: '/marcas/bosch-rexroth/', de: '/de/marken/bosch-rexroth/' },
+  'Festo': { es: '/marcas/festo-neumatica/', de: '/de/marken/festo/' },
+  'SEW-Eurodrive': { es: '/marcas/sew-eurodrive/', de: '/de/marken/sew-eurodrive/' }
+};
+
 function renderBrandsGrid() {
   const grid = document.getElementById('brands-grid');
   if (!grid) return;
@@ -472,21 +479,25 @@ function renderBrandsGrid() {
     : BRANDS.filter((b) => b.category === activeCategory);
 
   const ctaLabel = I18N[currentLang].brand_quote_cta;
+  const pageLabel = currentLang === 'de' ? 'Fachseite &rarr;' : 'Ver guía técnica &rarr;';
 
   grid.innerHTML = filtered.map((b) => {
     const tag = currentLang === 'de' ? b.tagDe : b.tagEs;
     const desc = currentLang === 'de' ? b.descDe : b.descEs;
     const safeBrand = b.name.replace(/'/g, "\\'");
+    const landing = BRAND_LANDINGS[b.name];
+    const landingHref = landing ? (currentLang === 'de' ? landing.de : landing.es) : null;
     return `
       <div class="p-5 rounded-lg bg-white border border-[#D0D6DF] hover:border-navy-900/40 shadow-sm flex flex-col justify-between transition-all">
         <div>
           <div class="flex items-center justify-between gap-2 mb-2">
-            <h3 class="font-display text-base font-extrabold text-navy-900 tracking-tight">${b.name}</h3>
+            <h3 class="font-display text-base font-extrabold text-navy-900 tracking-tight">${landingHref ? `<a href="${landingHref}" class="hover:text-[#C44900] transition-colors">${b.name}</a>` : b.name}</h3>
             <span class="font-mono text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded bg-slate-100 text-[#475569]">${tag}</span>
           </div>
           <p class="text-xs text-[#475569] leading-relaxed">${desc}</p>
         </div>
-        <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-end">
+        <div class="mt-4 pt-3 border-t border-slate-100 flex items-center ${landingHref ? 'justify-between' : 'justify-end'} gap-2">
+          ${landingHref ? `<a href="${landingHref}" class="font-mono text-xs font-semibold text-navy-900 hover:text-[#C44900] underline decoration-slate-300 underline-offset-2 transition-colors">${pageLabel}</a>` : ''}
           <button type="button" onclick="prefillBrandInRfq('${safeBrand}')" class="font-mono text-xs font-semibold text-[#C44900] hover:text-[#9A3800] transition-colors">
             ${ctaLabel}
           </button>
