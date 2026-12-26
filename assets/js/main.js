@@ -13,15 +13,15 @@ const CONTACT_EMAIL = 'cotizaciones@taktsupply.de';
 // Optional Integrations (ver docs/it/SETUP-INTEGRACIONES.md)
 // Mientras estén vacíos, el sitio opera 100% local con 0 peticiones externas.
 const RFQ_ENDPOINT_URL = 'https://script.google.com/macros/s/AKfycbz1uyV54Wca6v-2qI3MBe58xVncDHaLkKk6XqGTuUKs0y2Qebro3W-pyVux4FI8_6-m/exec';
-const CF_ANALYTICS_TOKEN = '';
+const CF_ANALYTICS_TOKEN = 'dd2abfb912774a3a842180e6e3d1ea39';
 
 function initCloudflareAnalytics() {
   if (!CF_ANALYTICS_TOKEN) return;
   const s = document.createElement('script');
-  s.defer = true;
+  s.type = 'module';
   s.src = 'https://static.cloudflareinsights.com/beacon.min.js';
   s.setAttribute('data-cf-beacon', JSON.stringify({ token: CF_ANALYTICS_TOKEN }));
-  document.head.appendChild(s);
+  document.body.appendChild(s);
 }
 
 // Screen-reader status announcements (Barrierefreiheit)
