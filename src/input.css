@@ -1,0 +1,85 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Subtle technical blueprint grid background for Hero */
+.tech-grid-bg {
+  background-color: #F8FAFC;
+  background-image:
+    linear-gradient(to right, rgba(15, 26, 44, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 26, 44, 0.045) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* Dark technical grid for accents */
+.tech-grid-dark {
+  background-color: #0F1A2C;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* Tabular numerals for part numbers, phones & quantities */
+.font-mono,
+input[type="tel"],
+input[type="number"],
+.part-ref {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Strong accessible focus rings (WCAG 2.1 AA / BITV 2.0) */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid #0F1A2C;
+  outline-offset: 2px;
+}
+
+.dark-focus-zone a:focus-visible,
+.dark-focus-zone button:focus-visible,
+footer a:focus-visible,
+footer button:focus-visible {
+  outline: 2px solid #FF6600;
+  outline-offset: 2px;
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  .animate-ping {
+    animation: none !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+/* Custom subtle scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F1F5F9;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #CBD5E1;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94A3B8;
+}

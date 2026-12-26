@@ -17,10 +17,10 @@ Tablero centralizado por departamentos (**IT, Marketing, SEO y Legal**) con las 
 
 | ID | Depto | Tarea | Impacto | Estado |
 | :--- | :--- | :--- | :--- | :--- |
-| `LEG-01` | Legal + IT | Auto-hospedar Google Fonts localmente (`/assets/fonts/`) y eliminar peticiones a `fonts.googleapis.com` / `fonts.gstatic.com` | Elimina riesgo directo de *Abmahnung* (DSGVO en Alemania) | Pendiente |
-| `LEG-02` | Legal + IT | Extraer **Impressum** y **Datenschutz / Privacidad** de modales JS a páginas dedicadas (`/impressum/`, `/datenschutz/`) enlazadas desde el footer | Cumplimiento estándar § 5 DDG y DSGVO + accesibilidad directa | Pendiente |
-| `IT-01` | IT | Reemplazar Tailwind Play CDN (`cdn.tailwindcss.com`) por CSS compilado localmente en producción | Mejora LCP/rendimiento y elimina dependencia externa en runtime | Pendiente |
-| `SEO-01` | SEO | Añadir `<link rel="canonical">`, Open Graph (`og:*`), Twitter Cards, `sitemap.xml` y directiva `Sitemap:` en `robots.txt` | Indexación limpia y vista previa profesional al compartir en LinkedIn/WhatsApp | Pendiente |
+| `LEG-01` | Legal + IT | Auto-hospedar Google Fonts localmente (`/assets/fonts/`) y eliminar peticiones a `fonts.googleapis.com` / `fonts.gstatic.com` | Elimina riesgo directo de *Abmahnung* (DSGVO en Alemania) | Completado (#1) |
+| `LEG-02` | Legal + IT | Extraer **Impressum** y **Datenschutz / Privacidad** de modales JS a páginas dedicadas (`/impressum/`, `/datenschutz/`) enlazadas desde el footer | Cumplimiento estándar § 5 DDG y DSGVO + accesibilidad directa | Completado (#3) |
+| `IT-01` | IT | Reemplazar Tailwind Play CDN (`cdn.tailwindcss.com`) por CSS compilado localmente en producción | Mejora LCP/rendimiento y elimina dependencia externa en runtime | Completado (#2) |
+| `SEO-01` | SEO | Añadir `<link rel="canonical">`, Open Graph (`og:*`), Twitter Cards, `sitemap.xml` y directiva `Sitemap:` en `robots.txt` | Indexación limpia y vista previa profesional al compartir en LinkedIn/WhatsApp | Completado (#4) |
 
 ---
 

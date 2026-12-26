@@ -7,144 +7,63 @@
   <title>Takt Supply | Abastecimiento Técnico de Repuestos Industriales desde Alemania</title>
   <meta name="description"
     content="Tu oficina de compras técnicas en Leipzig, Alemania para repuestos industriales críticos, de entrega larga o descatalogados hacia Colombia." />
+  <link rel="canonical" href="https://taktsupply.de/" />
+
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://taktsupply.de/" />
+  <meta property="og:site_name" content="Takt Supply" />
+  <meta property="og:locale" content="es_CO" />
+  <meta property="og:locale:alternate" content="de_DE" />
+  <meta property="og:title" content="Takt Supply | Abastecimiento Técnico de Repuestos Industriales desde Alemania" />
+  <meta property="og:description"
+    content="Tu oficina de compras técnicas en Leipzig, Alemania para repuestos industriales críticos, de entrega larga o descatalogados hacia Colombia." />
+  <meta property="og:image" content="https://taktsupply.de/favicon-144x144.png" />
+
+  <!-- Twitter / X Card -->
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Takt Supply | Abastecimiento Técnico Industrial desde Alemania" />
+  <meta name="twitter:description"
+    content="Repuestos industriales críticos, de entrega larga o descatalogados desde Leipzig, Alemania hacia Colombia. Cotización B2B en 48h." />
+  <meta name="twitter:image" content="https://taktsupply.de/favicon-144x144.png" />
+
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="icon" type="image/png" sizes="144x144" href="/favicon-144x144.png" />
   <link rel="shortcut icon" href="/favicon.ico" />
   <link rel="apple-touch-icon" sizes="180x180" href="/favicon-144x144.png" />
 
-  <!-- Structured Data: Google Search Site Name -->
+  <!-- Structured Data: WebSite & Organization -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "WebSite",
-    "name": "Takt Supply",
-    "url": "https://taktsupply.de/"
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "name": "Takt Supply",
+        "url": "https://taktsupply.de/"
+      },
+      {
+        "@type": "Organization",
+        "name": "Takt Supply",
+        "url": "https://taktsupply.de/",
+        "logo": "https://taktsupply.de/favicon-144x144.png",
+        "email": "cotizaciones@taktsupply.de",
+        "telephone": "+49-174-1754020",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Leipzig",
+          "addressRegion": "Sachsen",
+          "addressCountry": "DE"
+        },
+        "areaServed": ["CO", "DE"]
+      }
+    ]
   }
   </script>
 
-  <!-- Google Fonts: Plus Jakarta Sans, IBM Plex Sans & IBM Plex Mono -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap"
-    rel="stylesheet" />
-
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            navy: {
-              950: '#09101C',
-              900: '#0F1A2C',
-              800: '#17263D',
-              700: '#233654',
-            },
-            takt: {
-              orange: '#FF6600',
-              orangeHover: '#E65C00',
-              orangeText: '#C44900',
-              orangeTextHover: '#9A3800',
-              slate: '#475569',
-              border: '#D0D6DF',
-              surface: '#F8FAFC',
-            }
-          },
-          fontFamily: {
-            display: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
-            sans: ['"IBM Plex Sans"', 'system-ui', '-apple-system', 'sans-serif'],
-            mono: ['"IBM Plex Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
-          }
-        }
-      }
-    };
-  </script>
-
-  <style>
-    /* Subtle technical blueprint grid background for Hero */
-    .tech-grid-bg {
-      background-color: #F8FAFC;
-      background-image:
-        linear-gradient(to right, rgba(15, 26, 44, 0.045) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(15, 26, 44, 0.045) 1px, transparent 1px);
-      background-size: 32px 32px;
-    }
-
-    /* Dark technical grid for accents */
-    .tech-grid-dark {
-      background-color: #0F1A2C;
-      background-image:
-        linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
-      background-size: 28px 28px;
-    }
-
-    /* Tabular numerals for part numbers, phones & quantities */
-    .font-mono,
-    input[type="tel"],
-    input[type="number"],
-    .part-ref {
-      font-variant-numeric: tabular-nums;
-    }
-
-    /* Strong accessible focus rings (WCAG 2.1 AA / BITV 2.0) */
-    a:focus-visible,
-    button:focus-visible,
-    input:focus-visible,
-    select:focus-visible,
-    textarea:focus-visible,
-    [tabindex]:focus-visible {
-      outline: 2px solid #0F1A2C;
-      outline-offset: 2px;
-    }
-
-    .dark-focus-zone a:focus-visible,
-    .dark-focus-zone button:focus-visible,
-    footer a:focus-visible,
-    footer button:focus-visible {
-      outline: 2px solid #FF6600;
-      outline-offset: 2px;
-    }
-
-    /* Respect reduced motion preferences */
-    @media (prefers-reduced-motion: reduce) {
-      html {
-        scroll-behavior: auto !important;
-      }
-
-      .animate-ping {
-        animation: none !important;
-      }
-
-      *,
-      *::before,
-      *::after {
-        transition-duration: 0.01ms !important;
-        animation-duration: 0.01ms !important;
-      }
-    }
-
-    /* Custom subtle scrollbar */
-    ::-webkit-scrollbar {
-      width: 8px;
-      height: 8px;
-    }
-
-    ::-webkit-scrollbar-track {
-      background: #F1F5F9;
-    }
-
-    ::-webkit-scrollbar-thumb {
-      background: #CBD5E1;
-      border-radius: 4px;
-    }
-
-    ::-webkit-scrollbar-thumb:hover {
-      background: #94A3B8;
-    }
-  </style>
+  <!-- Self-hosted Fonts (DSGVO-compliant) & Local Compiled Tailwind CSS -->
+  <link rel="stylesheet" href="/assets/css/fonts.css" />
+  <link rel="stylesheet" href="/assets/css/styles.css" />
 </head>
 
 <body
@@ -1007,12 +926,12 @@
         <p>&copy; <span id="footer-year">2026</span> Takt Supply. <span data-i18n="footer_rights">Abastecimiento técnico
             independiente MRO.</span></p>
         <div class="flex items-center gap-5">
-          <button type="button" onclick="openLegalModal('impressum', this)"
+          <a href="/impressum/"
             class="hover:text-white underline decoration-slate-600 underline-offset-2 transition-colors"
-            data-i18n="footer_legal">Aviso Legal / Impressum</button>
-          <button type="button" onclick="openLegalModal('privacy', this)"
+            data-i18n="footer_legal">Aviso Legal / Impressum</a>
+          <a href="/datenschutz/"
             class="hover:text-white underline decoration-slate-600 underline-offset-2 transition-colors"
-            data-i18n="footer_privacy">Privacidad</button>
+            data-i18n="footer_privacy">Privacidad</a>
         </div>
       </div>
     </div>

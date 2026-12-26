@@ -20,9 +20,9 @@
 | **Hosting en GitHub Pages** | **Medio** | GitHub (Microsoft/EE. UU.) procesa logs de servidor (IP, fecha, agente) por razones técnicas/seguridad. | `LEG-03`: Declarar el proveedor de hosting (GitHub Pages) y base legal (Art. 6 Abs. 1 lit. f DSGVO) en la `Datenschutzerklärung`. |
 
 ## 3. Backlog Legal
-- [ ] **LEG-01 (P0):** Eliminar peticiones a `fonts.googleapis.com` / `fonts.gstatic.com` auto-hospedando las fuentes localmente (coordinado con IT).
-- [ ] **LEG-02 (P0):** Publicar páginas independientes `/impressum/` y `/datenschutz/` (más versión ES `/privacidad/`) accesibles en 1 clic desde el footer.
-- [ ] **LEG-03 (P1):** Revisar y completar campos obligatorios del *Impressum* (razón social/titular, dirección física en Leipzig, contacto, registro/`USt-IdNr.` si aplica) y cobertura completa de *Datenschutzerklärung* (GitHub Pages, email, WhatsApp, formulario RFQ, derechos DSGVO + Ley 1581 Colombia).
+- [x] **LEG-01 (P0):** Eliminar peticiones a `fonts.googleapis.com` / `fonts.gstatic.com` auto-hospedando las fuentes localmente (verificado: 0 peticiones externas en navegador).
+- [x] **LEG-02 (P0):** Publicar páginas independientes `/impressum/` y `/datenschutz/` (bilingües DE/ES) accesibles en 1 clic desde el footer.
+- [ ] **LEG-03 (P1):** Revisar y completar campos obligatorios del *Impressum* (razón social/titular, dirección física completa en Leipzig, contacto, registro/`USt-IdNr.` si aplica) y validación jurídica final de *Datenschutzerklärung* (GitHub Pages, email, WhatsApp, formulario RFQ, derechos DSGVO + Ley 1581 Colombia).
 - [ ] **LEG-04 (P2):** Preparar borrador de términos B2B (*AGB* / alcance de cotizaciones / Incoterms / exención de venta al consumidor B2C) para validación jurídica.
 
 ## 4. Verificación Técnica DSGVO (con Chrome DevTools)

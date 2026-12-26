@@ -18,9 +18,9 @@
 4. **Persistencia RFQ (`Medio`):** El flujo actual depende de que el usuario confirme el envío en su app de correo o WhatsApp; no hay registro automático centralizado de leads.
 
 ## 3. Backlog IT
-- [ ] **IT-01 (P0):** Compilar Tailwind CSS localmente (CLI ligera de Tailwind o build mínimo estático) y eliminar `cdn.tailwindcss.com`.
-- [ ] **LEG-01 (P0 — soporte IT):** Descargar y servir localmente las fuentes `Plus Jakarta Sans`, `IBM Plex Sans` e `IBM Plex Mono` en formato `.woff2`.
-- [ ] **LEG-02 (P0 — soporte IT):** Crear rutas estáticas `/impressum/index.html` y `/datenschutz/index.html`.
+- [x] **IT-01 (P0):** Compilar Tailwind CSS localmente (`npm run build:css` → `assets/css/styles.css`, 25 KB minificado) y eliminar `cdn.tailwindcss.com`.
+- [x] **LEG-01 (P0 — soporte IT):** Descargar y servir localmente las fuentes `Plus Jakarta Sans`, `IBM Plex Sans` e `IBM Plex Mono` en formato `.woff2` (`assets/fonts/` + `assets/css/fonts.css`).
+- [x] **LEG-02 (P0 — soporte IT):** Crear rutas estáticas `/impressum/index.html` y `/datenschutz/index.html`.
 - [ ] **IT-02 (P1):** Modularizar el sitio (separar CSS, JS y definir si se mantiene HTML estático modular o un generador estático ligero como Astro/Eleventy compatible con GitHub Pages).
 - [ ] **SEO-02 (P1 — soporte IT):** Implementar estructura de rutas bilingües (`/` y `/de/`).
 - [ ] **MKT-01 (P1 — soporte IT):** Evaluar backend ligero o formulario serverless/webhook compatible con DSGVO para recibir RFQs directamente + registro en Google Sheets.
