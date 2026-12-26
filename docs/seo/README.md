@@ -23,4 +23,4 @@
 - [x] **SEO-02 (P1):** Diseñar e implementar arquitectura bilingüe indexable (`/` para ES y `/de/` para DE) con etiquetas `hreflang` recíprocas (`es-CO`, `es`, `de-DE`, `de`, `x-default`) y `sitemap.xml` multilingüe.
 - [x] **SEO-03 (P1):** Enriquecer datos estructurados JSON-LD (`Organization`, `Service` en ES y DE) y generar imagen social corporativa `og:image` `1200x630` (`/assets/og-image.png`).
 - [x] **SEO-04 (P1):** Matriz inicial de 24 palabras clave B2B (16 ES Colombia + 8 DE Alemania) y plan de 6 landing pages P2 publicados en Google Sheets (`Takt Supply — Operación RFQ & SEO B2B`, pestañas `SEO_Keywords_ES_DE` y `Plan_Landings_P2`).
-- [ ] **SEO-05 (P2):** Crear páginas de destino temáticas por sectores industriales y familias de componentes críticos.
+- [x] **SEO-05 (P2):** Publicadas las 6 parejas de páginas temáticas bilingües (12 URLs) con `hreflang`, `BreadcrumbList`, `Service` + `FAQPage` JSON-LD, cross-linking interno y `sitemap.xml` actualizado (16 URLs totales).

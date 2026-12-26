@@ -43,7 +43,7 @@ Tablero centralizado por departamentos (**IT, Marketing, SEO y Legal**) con las 
 
 | ID | Depto | Tarea | Impacto | Estado |
 | :--- | :--- | :--- | :--- | :--- |
-| `MKT-03` | Marketing + SEO | Crear landing pages específicas por sector industrial / marcas críticas de repuestos (1/6 lista: `/repuestos-descatalogados/` + DE) | Captación orgánica de nicho con alta intención de compra | En progreso (#12 lista) |
+| `MKT-03` | Marketing + SEO | Crear 6 landing pages comerciales bilingües (12 páginas ES+DE: Descatalogados, Siemens, Festo, SEW, Bosch Rexroth, Alimentos/Empaque) | Captación orgánica de nicho con alta intención de compra | Completado (#12, #13) |
 | `MKT-04` | Marketing | Definir estrategia y calendario de contenido B2B en LinkedIn (casos de abastecimiento, tiempos de entrega, logística Alemania → Colombia) | Generación de demanda outbound/inbound | Pendiente |
 | `IT-03` | IT | Configurar GitHub Actions para validación automática (HTML, enlaces rotos, build CSS, DSGVO) y etiquetas de Issues | Flujo profesional de calidad continua | Completado (#11) |
 | `LEG-04` | Legal | Redactar borrador de condiciones generales B2B (AGB / validez de cotización / Incoterms) para revisión legal | Claridad contractual en operaciones de exportación | Pendiente |

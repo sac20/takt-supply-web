@@ -19,7 +19,7 @@
 ## 3. Backlog Marketing & RFQ
 - [x] **MKT-01 (P1):** Creado Google Sheet maestro (`RFQ_Pipeline`, ID `1hL4VmE7ebQ97W-5yzcp8anWWFOx-wNSa0aSZWKwKZGI`), script de Google Apps Script ([docs/it/rfq-apps-script.gs](../it/rfq-apps-script.gs)) y soporte de envío directo en `assets/js/main.js` (ver guía [docs/it/SETUP-INTEGRACIONES.md](../it/SETUP-INTEGRACIONES.md)).
 - [x] **MKT-02 (P1):** Integrado soporte para Cloudflare Web Analytics sin cookies en `assets/js/main.js` y documentado en `/datenschutz/`.
-- [ ] **MKT-03 (P2):** Diseñar arquitectura de páginas comerciales por sector industrial y/o marcas prioritarias (plan inicial en pestaña `Plan_Landings_P2` del Google Sheet).
+- [x] **MKT-03 (P2):** Publicadas las 6 landing pages comerciales bilingües (12 páginas ES/DE) mediante generador modular `scripts/build-landings.mjs` (`npm run build:landings`): Descatalogados, Siemens, Festo, SEW-Eurodrive, Bosch Rexroth y Sector Alimentos/Empaque.
 - [ ] **MKT-04 (P2):** Crear calendario editorial B2B para LinkedIn y kit de mensajes de prospección para jefes de mantenimiento/compras en Colombia.
 - [x] **MKT-05 (P2):** Construida hoja de seguimiento de leads/RFQ en Google Sheets (`RFQ_Pipeline` con validación de estados).
 

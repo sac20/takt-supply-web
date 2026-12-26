@@ -5,6 +5,7 @@
   "description": "Sitio web corporativo B2B de Takt Supply (taktsupply.de)",
   "scripts": {
     "admin": "node _admin/server.js",
+    "build:landings": "node scripts/build-landings.mjs",
     "build:css": "tailwindcss -i ./src/input.css -o ./assets/css/styles.css --minify",
     "watch:css": "tailwindcss -i ./src/input.css -o ./assets/css/styles.css --watch",
     "qa": "node scripts/qa-check.mjs"
