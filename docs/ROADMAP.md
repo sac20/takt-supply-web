@@ -35,6 +35,7 @@ Tablero centralizado por departamentos (**IT, Marketing, SEO y Legal**) con las 
 | `LEG-03` | Legal | Completar y validar datos legales obligatorios en Impressum (`USt-IdNr.` y dirección postal en Leipzig cuando estén disponibles) | Blindaje jurídico transfronterizo | En espera (`USt-IdNr.`) |
 | `MKT-02` | Marketing | Instalar analítica sin cookies compatible con DSGVO (Cloudflare Web Analytics + actualización en `/datenschutz/`) | Visibilidad real de tráfico y conversión RFQ | Completado (#9) |
 | `SEO-04` | SEO | Crear matriz inicial de palabras clave B2B (ES/DE) en Google Sheets + plan de landings P2 | Hoja de ruta clara de captación orgánica | Completado (#10) |
+| `IT-04` | IT + Todos | Construir **Admin Command Center** local privado (`npm run admin` en `127.0.0.1:3030`, `_admin/`) | Control unificado de los 4 departamentos, CRM RFQ, salud DSGVO y Radar SEO | Completado |
 
 ---
 

@@ -5,7 +5,8 @@ module.exports = {
     "./de/**/*.html",
     "./impressum/**/*.html",
     "./datenschutz/**/*.html",
-    "./assets/js/**/*.js"
+    "./assets/js/**/*.js",
+    "./_admin/public/**/*.{html,js}"
   ],
   theme: {
     extend: {

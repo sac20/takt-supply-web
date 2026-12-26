@@ -13,6 +13,29 @@
 
 const SHEET_NAME = 'RFQ_Pipeline';
 const NOTIFY_EMAIL = 'cotizaciones@taktsupply.de';
+// Opcional: define una clave privada aquí y en .env.local (TAKTSUPPLY_ADMIN_KEY=...) para sincronización bidireccional desde cualquier terminal
+const ADMIN_KEY = '';
+
+function doGet(e) {
+  const action = e && e.parameter && e.parameter.action;
+  const key = e && e.parameter && e.parameter.key;
+  if (action === 'admin_read') {
+    if (!ADMIN_KEY || key !== ADMIN_KEY) {
+      return ContentService.createTextOutput(JSON.stringify({ ok: false, error: 'Unauthorized' }))
+        .setMimeType(ContentService.MimeType.JSON);
+    }
+    const ss = SpreadsheetApp.getActiveSpreadsheet();
+    const result = {};
+    ['RFQ_Pipeline', 'SEO_Keywords_ES_DE', 'Plan_Landings_P2'].forEach((name) => {
+      const sh = ss.getSheetByName(name);
+      result[name] = sh ? sh.getDataRange().getDisplayValues() : [];
+    });
+    return ContentService.createTextOutput(JSON.stringify({ ok: true, sheets: result }))
+      .setMimeType(ContentService.MimeType.JSON);
+  }
+  return ContentService.createTextOutput(JSON.stringify({ ok: true, service: 'Takt Supply RFQ Endpoint' }))
+    .setMimeType(ContentService.MimeType.JSON);
+}
 
 function doPost(e) {
   try {
@@ -21,6 +44,19 @@ function doPost(e) {
 
     const ss = SpreadsheetApp.getActiveSpreadsheet();
     const sheet = ss.getSheetByName(SHEET_NAME) || ss.getSheets()[0];
+
+    if (data.action === 'admin_update_rfq') {
+      if (!ADMIN_KEY || data.key !== ADMIN_KEY) {
+        return ContentService.createTextOutput(JSON.stringify({ ok: false, error: 'Unauthorized' }))
+          .setMimeType(ContentService.MimeType.JSON);
+      }
+      const row = Number(data.rowNumber);
+      if (row >= 2) {
+        sheet.getRange(row, 13, 1, 3).setValues([[data.estado || 'Recibido', data.valorEur || '', data.seguimiento || '']]);
+      }
+      return ContentService.createTextOutput(JSON.stringify({ ok: true }))
+        .setMimeType(ContentService.MimeType.JSON);
+    }
 
     const now = new Date();
     const tz = 'Europe/Berlin';

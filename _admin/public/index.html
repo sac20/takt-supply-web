@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Takt Supply — Admin Command Center</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="stylesheet" href="/assets/css/fonts.css" />
+  <link rel="stylesheet" href="/assets/css/styles.css" />
+</head>
+
+<body class="bg-[#F8FAFC] text-[#0F1A2C] font-sans antialiased min-h-screen flex flex-col lg:flex-row">
+
+  <!-- ==================== SIDEBAR ==================== -->
+  <aside class="w-full lg:w-72 bg-navy-950 text-white shrink-0 flex flex-col border-b lg:border-b-0 lg:border-r border-navy-800 lg:min-h-screen lg:sticky lg:top-0 lg:h-screen">
+    <!-- Brand Header -->
+    <div class="px-6 py-5 border-b border-navy-800 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <svg class="w-8 h-8 shrink-0" viewBox="0 0 120 114" fill="none" aria-hidden="true">
+          <polygon points="6,10 114,10 102,22 18,22" fill="#FF6600" />
+          <polygon points="24,28 57,28 57,91 44,104 44,40 36,40" fill="#FFFFFF" />
+          <polygon points="63,28 96,28 84,40 76,40 76,104 63,91" fill="#FFFFFF" />
+        </svg>
+        <div>
+          <div class="font-display font-extrabold text-base tracking-tight text-white leading-none">TAKT SUPPLY</div>
+          <div class="font-mono text-[10px] text-[#FF6600] tracking-widest uppercase mt-1">ADMIN COMMAND CENTER</div>
+        </div>
+      </div>
+      <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">LOCAL</span>
+    </div>
+
+    <!-- Navigation -->
+    <nav aria-label="Módulos del panel" class="p-3 flex lg:flex-col gap-1 overflow-x-auto">
+      <button type="button" data-tab="overview" onclick="switchTab('overview')"
+        class="nav-tab w-full text-left px-3.5 py-2.5 rounded-md text-sm font-semibold flex items-center justify-between gap-2 transition-colors bg-[#FF6600] text-navy-950">
+        <span class="truncate">1. Vista General</span>
+        <span class="font-mono text-[11px] opacity-80">HQ</span>
+      </button>
+      <button type="button" data-tab="departments" onclick="switchTab('departments')"
+        class="nav-tab w-full text-left px-3.5 py-2.5 rounded-md text-sm font-medium flex items-center justify-between gap-2 transition-colors text-slate-300 hover:bg-navy-800 hover:text-white">
+        <span class="truncate">2. Departamentos &amp; Roadmap</span>
+        <span id="badge-roadmap" class="font-mono text-[11px] px-1.5 py-0.5 rounded bg-navy-800 text-slate-300">--</span>
+      </button>
+      <button type="button" data-tab="rfq" onclick="switchTab('rfq')"
+        class="nav-tab w-full text-left px-3.5 py-2.5 rounded-md text-sm font-medium flex items-center justify-between gap-2 transition-colors text-slate-300 hover:bg-navy-800 hover:text-white">
+        <span class="truncate">3. Pipeline Comercial RFQ</span>
+        <span id="badge-rfq" class="font-mono text-[11px] px-1.5 py-0.5 rounded bg-navy-800 text-slate-300">0</span>
+      </button>
+      <button type="button" data-tab="health" onclick="switchTab('health')"
+        class="nav-tab w-full text-left px-3.5 py-2.5 rounded-md text-sm font-medium flex items-center justify-between gap-2 transition-colors text-slate-300 hover:bg-navy-800 hover:text-white">
+        <span class="truncate">4. Monitor Técnico &amp; Legal</span>
+        <span id="badge-health" class="font-mono text-[11px] px-1.5 py-0.5 rounded bg-navy-800 text-slate-300">LIVE</span>
+      </button>
+      <button type="button" data-tab="seo" onclick="switchTab('seo')"
+        class="nav-tab w-full text-left px-3.5 py-2.5 rounded-md text-sm font-medium flex items-center justify-between gap-2 transition-colors text-slate-300 hover:bg-navy-800 hover:text-white">
+        <span class="truncate">5. Radar SEO &amp; Landings P2</span>
+        <span id="badge-seo" class="font-mono text-[11px] px-1.5 py-0.5 rounded bg-navy-800 text-slate-300">24</span>
+      </button>
+    </nav>
+
+    <!-- External Quick Links -->
+    <div class="mt-auto hidden lg:block p-4 border-t border-navy-800 space-y-2 text-xs">
+      <div class="font-mono text-[10px] uppercase tracking-wider text-slate-400 mb-2">Accesos Directos</div>
+      <a id="ext-web-es" href="https://taktsupply.de/" target="_blank" rel="noopener noreferrer"
+        class="flex items-center justify-between px-3 py-2 rounded bg-navy-900 hover:bg-navy-800 text-slate-200 transition-colors">
+        <span>Web Producción (ES / DE)</span>
+        <span class="font-mono text-[#FF6600]">&nearr;</span>
+      </a>
+      <a id="ext-sheet" href="https://docs.google.com/spreadsheets/d/1hL4VmE7ebQ97W-5yzcp8anWWFOx-wNSa0aSZWKwKZGI/edit" target="_blank" rel="noopener noreferrer"
+        class="flex items-center justify-between px-3 py-2 rounded bg-navy-900 hover:bg-navy-800 text-slate-200 transition-colors">
+        <span>Google Sheet Maestro</span>
+        <span class="font-mono text-[#FF6600]">&nearr;</span>
+      </a>
+      <a id="ext-cf" href="https://dash.cloudflare.com" target="_blank" rel="noopener noreferrer"
+        class="flex items-center justify-between px-3 py-2 rounded bg-navy-900 hover:bg-navy-800 text-slate-200 transition-colors">
+        <span>Cloudflare Web Analytics</span>
+        <span class="font-mono text-[#FF6600]">&nearr;</span>
+      </a>
+      <a id="ext-gh" href="https://github.com/sac20/takt-supply-web" target="_blank" rel="noopener noreferrer"
+        class="flex items-center justify-between px-3 py-2 rounded bg-navy-900 hover:bg-navy-800 text-slate-200 transition-colors">
+        <span>GitHub Repo &amp; Issues</span>
+        <span class="font-mono text-[#FF6600]">&nearr;</span>
+      </a>
+    </div>
+  </aside>
+
+  <!-- ==================== MAIN WORKSPACE ==================== -->
+  <div class="flex-1 flex flex-col min-w-0">
+
+    <!-- Top Action Bar -->
+    <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-[#D0D6DF] px-4 sm:px-8 py-3.5 flex flex-wrap items-center justify-between gap-3">
+      <div>
+        <h1 id="view-title" class="font-display text-lg sm:text-xl font-extrabold text-navy-900 tracking-tight">Vista General Ejecutiva</h1>
+        <p id="sync-status" class="font-mono text-[11px] text-[#475569]">Cargando datos en tiempo real...</p>
+      </div>
+      <div class="flex items-center gap-2.5">
+        <a href="https://taktsupply.de/" target="_blank" rel="noopener noreferrer"
+          class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded border border-[#D0D6DF] bg-white hover:bg-slate-50 text-xs font-mono font-semibold text-navy-900">
+          <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+          taktsupply.de
+        </a>
+        <button type="button" id="btn-refresh" onclick="refreshAll(true)"
+          class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded bg-navy-900 hover:bg-navy-800 text-white text-xs font-semibold transition-colors">
+          <span>Sincronizar Todo</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 hidden px-4 py-3 rounded-lg bg-navy-950 text-white text-xs font-medium shadow-xl border border-navy-700 max-w-md"></div>
+
+    <!-- Content Area -->
+    <main class="p-4 sm:p-8 max-w-7xl w-full mx-auto space-y-8">
+
+      <!-- ==================== TAB 1: OVERVIEW ==================== -->
+      <section id="tab-overview" class="space-y-8">
+        <!-- Top KPI Strip -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+          <div class="bg-white rounded-lg border border-[#D0D6DF] p-5 shadow-sm">
+            <div class="font-mono text-[11px] uppercase tracking-wider text-[#475569]">Progreso Roadmap</div>
+            <div class="mt-2 flex items-baseline justify-between">
+              <div id="kpi-roadmap-val" class="font-display text-3xl font-extrabold text-navy-900">--/--</div>
+              <span id="kpi-roadmap-pct" class="font-mono text-xs font-bold px-2 py-0.5 rounded bg-emerald-50 text-emerald-700">0%</span>
+            </div>
+            <div class="mt-3 w-full h-1.5 bg-slate-100 rounded-full overflow-hidden">
+              <div id="kpi-roadmap-bar" class="h-full bg-[#FF6600] rounded-full transition-all" style="width: 0%"></div>
+            </div>
+            <p class="mt-2 text-xs text-[#475569]">P0 al 100% · P1 activo</p>
+          </div>
+
+          <div class="bg-white rounded-lg border border-[#D0D6DF] p-5 shadow-sm">
+            <div class="font-mono text-[11px] uppercase tracking-wider text-[#475569]">Pipeline Comercial RFQ</div>
+            <div class="mt-2 flex items-baseline justify-between">
+              <div id="kpi-rfq-val" class="font-display text-3xl font-extrabold text-navy-900">0</div>
+              <span id="kpi-rfq-pending" class="font-mono text-xs font-semibold px-2 py-0.5 rounded bg-amber-50 text-amber-800">0 por cotizar</span>
+            </div>
+            <p id="kpi-rfq-eur" class="mt-3 font-mono text-xs text-[#475569]">Valor estimado: EUR 0</p>
+          </div>
+
+          <div class="bg-white rounded-lg border border-[#D0D6DF] p-5 shadow-sm">
+            <div class="font-mono text-[11px] uppercase tracking-wider text-[#475569]">Salud Producción &amp; DSGVO</div>
+            <div class="mt-2 flex items-baseline justify-between">
+              <div id="kpi-health-val" class="font-display text-3xl font-extrabold text-navy-900">--</div>
+              <span id="kpi-health-badge" class="font-mono text-xs font-semibold px-2 py-0.5 rounded bg-slate-100 text-slate-700">Chequeando...</span>
+            </div>
+            <p id="kpi-health-sub" class="mt-3 font-mono text-xs text-[#475569]">Verificando endpoints HTTPS...</p>
+          </div>
+
+          <div class="bg-white rounded-lg border border-[#D0D6DF] p-5 shadow-sm">
+            <div class="font-mono text-[11px] uppercase tracking-wider text-[#475569]">Radar SEO ES / DE</div>
+            <div class="mt-2 flex items-baseline justify-between">
+              <div id="kpi-seo-val" class="font-display text-3xl font-extrabold text-navy-900">0</div>
+              <span id="kpi-seo-landings" class="font-mono text-xs font-semibold px-2 py-0.5 rounded bg-blue-50 text-blue-700">0/6 landings P2</span>
+            </div>
+            <p class="mt-3 font-mono text-xs text-[#475569]">Rutas indexadas: / y /de/ + legales</p>
+          </div>
+        </div>
+
+        <!-- 4 Department Cards -->
+        <div>
+          <div class="flex items-center justify-between mb-3">
+            <h2 class="font-display text-base font-bold text-navy-900">Estado por Departamento</h2>
+            <button type="button" onclick="switchTab('departments')" class="text-xs font-semibold text-[#C44900] hover:underline">Ver backlog completo &rarr;</button>
+          </div>
+          <div id="overview-depts-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        </div>
+
+        <!-- GitHub & Pending Priorities Split -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <!-- Next Actions -->
+          <div class="bg-white rounded-lg border border-[#D0D6DF] p-6 shadow-sm">
+            <div class="flex items-center justify-between mb-4">
+              <h2 class="font-display text-base font-bold text-navy-900">Siguientes Hitos Prioritarios</h2>
+              <span class="font-mono text-[11px] text-[#475569]">1 clic = copiar prompt Antigravity</span>
+            </div>
+            <div id="overview-next-tasks" class="space-y-3"></div>
+          </div>
+
+          <!-- GitHub Live Box -->
+          <div class="bg-white rounded-lg border border-[#D0D6DF] p-6 shadow-sm space-y-4">
+            <div class="flex items-center justify-between">
+              <h2 class="font-display text-base font-bold text-navy-900">Actividad GitHub &amp; GitHub Pages</h2>
+              <a href="https://github.com/sac20/takt-supply-web/issues" target="_blank" rel="noopener noreferrer" class="font-mono text-xs text-[#C44900] hover:underline">Ver en GitHub &nearr;</a>
+            </div>
+            <div id="overview-github-box" class="space-y-3 text-xs"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 2: DEPARTMENTS & ROADMAP ==================== -->
+      <section id="tab-departments" class="hidden space-y-6">
+        <div class="bg-white rounded-lg border border-[#D0D6DF] p-5 shadow-sm flex flex-wrap items-center justify-between gap-4">
+          <div class="flex flex-wrap items-center gap-2" id="dept-filter-bar">
+            <button type="button" onclick="setRoadmapFilter('ALL')" data-rfilter="ALL" class="rfilter-btn px-3 py-1.5 rounded text-xs font-semibold bg-navy-900 text-white">Todos</button>
+            <button type="button" onclick="setRoadmapFilter('IT')" data-rfilter="IT" class="rfilter-btn px-3 py-1.5 rounded text-xs font-semibold bg-slate-100 text-[#475569] hover:text-navy-900">IT</button>
+            <button type="button" onclick="setRoadmapFilter('Marketing')" data-rfilter="Marketing" class="rfilter-btn px-3 py-1.5 rounded text-xs font-semibold bg-slate-100 text-[#475569] hover:text-navy-900">Marketing</button>
+            <button type="button" onclick="setRoadmapFilter('SEO')" data-rfilter="SEO" class="rfilter-btn px-3 py-1.5 rounded text-xs font-semibold bg-slate-100 text-[#475569] hover:text-navy-900">SEO</button>
+            <button type="button" onclick="setRoadmapFilter('Legal')" data-rfilter="Legal" class="rfilter-btn px-3 py-1.5 rounded text-xs font-semibold bg-slate-100 text-[#475569] hover:text-navy-900">Legal</button>
+          </div>
+          <div class="flex items-center gap-2">
+            <select id="tier-filter-select" onchange="renderRoadmapTable()" class="text-xs border border-[#D0D6DF] rounded px-2.5 py-1.5 bg-white font-mono text-navy-900">
+              <option value="ALL">Prioridades: Todas (P0–P2)</option>
+              <option value="P0">Solo P0 (Críticas)</option>
+              <option value="P1">Solo P1 (Alto Valor)</option>
+              <option value="P2">Solo P2 (Escalado)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-lg border border-[#D0D6DF] shadow-sm overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="bg-navy-900 text-white font-mono uppercase text-[11px]">
+                <th class="py-3 px-4">ID</th>
+                <th class="py-3 px-4">Prioridad</th>
+                <th class="py-3 px-4">Departamento</th>
+                <th class="py-3 px-4">Tarea / Objetivo</th>
+                <th class="py-3 px-4">Estado</th>
+                <th class="py-3 px-4 text-right">Acción con Antigravity</th>
+              </tr>
+            </thead>
+            <tbody id="roadmap-tbody" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+
+        <!-- Checklists per department -->
+        <div id="dept-checklists-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      </section>
+
+      <!-- ==================== TAB 3: PIPELINE RFQ ==================== -->
+      <section id="tab-rfq" class="hidden space-y-6">
+        <div id="rfq-stats-bar" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3"></div>
+
+        <div class="bg-white rounded-lg border border-[#D0D6DF] p-4 shadow-sm flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2.5 flex-1">
+            <input type="search" id="rfq-search" oninput="renderRfqList()" placeholder="Buscar por empresa, contacto, ref, marca, ID..."
+              class="text-xs border border-[#D0D6DF] rounded px-3 py-2 w-full sm:w-72 bg-[#F8FAFC]" />
+            <select id="rfq-status-filter" onchange="renderRfqList()" class="text-xs border border-[#D0D6DF] rounded px-3 py-2 bg-white font-medium">
+              <option value="ALL">Todos los estados</option>
+              <option value="Recibido">Recibido</option>
+              <option value="Cotizando en DE">Cotizando en DE</option>
+              <option value="Oferta enviada">Oferta enviada</option>
+              <option value="Negociación">Negociación</option>
+              <option value="Ganado">Ganado</option>
+              <option value="Perdido">Perdido</option>
+            </select>
+          </div>
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="sendTestRfq()"
+              class="px-3 py-2 rounded border border-[#D0D6DF] bg-white hover:bg-slate-50 text-xs font-semibold text-navy-900">
+              + Enviar RFQ de Prueba
+            </button>
+            <a href="https://docs.google.com/spreadsheets/d/1hL4VmE7ebQ97W-5yzcp8anWWFOx-wNSa0aSZWKwKZGI/edit" target="_blank" rel="noopener noreferrer"
+              class="px-3 py-2 rounded bg-[#FF6600] hover:bg-[#E65C00] text-navy-950 text-xs font-bold">
+              Abrir en Google Sheets &nearr;
+            </a>
+          </div>
+        </div>
+
+        <div id="rfq-list" class="space-y-4"></div>
+      </section>
+
+      <!-- ==================== TAB 4: HEALTH & DSGVO MONITOR ==================== -->
+      <section id="tab-health" class="hidden space-y-6">
+        <div class="bg-white rounded-lg border border-[#D0D6DF] p-5 shadow-sm flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <h2 class="font-display text-base font-bold text-navy-900">Escáner en Vivo de Producción &amp; Cumplimiento DSGVO</h2>
+            <p id="health-checked-at" class="font-mono text-xs text-[#475569] mt-0.5">Verifica HTTP 200, latencia, canonical, hreflang, 0 cookies y 0 CDNs prohibidos.</p>
+          </div>
+          <button type="button" onclick="loadHealthAudit()"
+            class="px-4 py-2 rounded bg-navy-900 hover:bg-navy-800 text-white text-xs font-semibold">
+            Ejecutar Auditoría Ahora
+          </button>
+        </div>
+
+        <div class="bg-white rounded-lg border border-[#D0D6DF] shadow-sm overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="bg-navy-900 text-white font-mono uppercase text-[11px]">
+                <th class="py-3 px-4">Endpoint en Producción</th>
+                <th class="py-3 px-4">HTTP</th>
+                <th class="py-3 px-4">Latencia</th>
+                <th class="py-3 px-4">Cookies</th>
+                <th class="py-3 px-4">DSGVO (0 Leaks)</th>
+                <th class="py-3 px-4">SEO Tags</th>
+              </tr>
+            </thead>
+            <tbody id="health-tbody" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+
+        <!-- Integrations Status Grid -->
+        <div id="integrations-cards" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      </section>
+
+      <!-- ==================== TAB 5: SEO RADAR & P2 LANDINGS ==================== -->
+      <section id="tab-seo" class="hidden space-y-8">
+        <!-- P2 Landings Builder Board -->
+        <div class="bg-white rounded-lg border border-[#D0D6DF] p-6 shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <div>
+              <h2 class="font-display text-base font-bold text-navy-900">Plan de Landing Pages Comerciales Bilingües (P2)</h2>
+              <p class="text-xs text-[#475569]">Verifica automáticamente si las páginas ES y DE ya existen en el repositorio y genera el prompt para construirlas.</p>
+            </div>
+          </div>
+          <div id="landings-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+        </div>
+
+        <!-- 24 Keywords Matrix -->
+        <div class="bg-white rounded-lg border border-[#D0D6DF] shadow-sm overflow-hidden">
+          <div class="p-4 border-b border-[#D0D6DF] flex flex-wrap items-center justify-between gap-3">
+            <h2 class="font-display text-base font-bold text-navy-900">Matriz de Palabras Clave B2B (ES / DE)</h2>
+            <div class="flex flex-wrap items-center gap-2">
+              <input type="search" id="kw-search" oninput="renderKeywordsTable()" placeholder="Filtrar keyword o cluster..."
+                class="text-xs border border-[#D0D6DF] rounded px-3 py-1.5 bg-[#F8FAFC]" />
+              <select id="kw-lang-filter" onchange="renderKeywordsTable()" class="text-xs border border-[#D0D6DF] rounded px-2.5 py-1.5 bg-white font-mono">
+                <option value="ALL">Idioma: ES + DE</option>
+                <option value="ES">Solo ES (Colombia)</option>
+                <option value="DE">Solo DE (Alemania)</option>
+              </select>
+            </div>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr class="bg-navy-900 text-white font-mono uppercase text-[11px]">
+                  <th class="py-3 px-4">Idioma</th>
+                  <th class="py-3 px-4">Palabra Clave</th>
+                  <th class="py-3 px-4">Intención</th>
+                  <th class="py-3 px-4">Cluster / Sector</th>
+                  <th class="py-3 px-4">URL Objetivo</th>
+                  <th class="py-3 px-4">Prioridad</th>
+                  <th class="py-3 px-4">Estado</th>
+                </tr>
+              </thead>
+              <tbody id="keywords-tbody" class="divide-y divide-slate-100"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+
+</html>

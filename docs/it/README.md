@@ -23,7 +23,8 @@
 - [x] **LEG-02 (P0 — soporte IT):** Crear rutas estáticas `/impressum/index.html` y `/datenschutz/index.html`.
 - [x] **IT-02 (P1):** Modularizar el sitio extrayendo JS compartido a `assets/js/main.js` y reutilizando estilos compilados en `/`, `/de/`, `/impressum/` y `/datenschutz/`.
 - [x] **SEO-02 (P1 — soporte IT):** Implementar estructura de rutas bilingües (`/` y `/de/`).
-- [ ] **MKT-01 (P1 — soporte IT):** Evaluar backend ligero o formulario serverless/webhook compatible con DSGVO para recibir RFQs directamente + registro en Google Sheets.
+- [x] **MKT-01 (P1 — soporte IT):** Conectado formulario RFQ a Google Apps Script + Google Sheets (`RFQ_Pipeline`) con alerta inmediata por correo.
+- [x] **IT-04 (P1 — Admin Command Center):** Construido panel de administración local privado en `_admin/` (`npm run admin` → `http://127.0.0.1:3030`, excluido de GitHub Pages por prefijo `_` y `.cache/` en `.gitignore`), integrando Roadmap, 4 Departamentos, CRM RFQ de Google Sheets, Monitor HTTPS/DSGVO en vivo y Radar SEO/Landings P2.
 - [ ] **IT-03 (P2):** Configurar GitHub Actions (build automático a GitHub Pages + validación de enlaces/HTML) y etiquetas de Issues por departamento.
 
 ## 4. Registro de Decisiones Técnicas (ADR)
